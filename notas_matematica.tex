@@ -1,0 +1,3612 @@
+﻿% \documentclass[11pt,a4paper]{article}
+\documentclass[12pt,openany,oneside]{book}
+\usepackage[utf8]{inputenc} 
+\usepackage[T1]{fontenc}
+\PassOptionsToPackage{table}{xcolor}
+\usepackage{mathpazo} % Use Palatino font for a professional math book look
+\usepackage{microtype} % Advanced typography (character protrusion, font expansion)
+\usepackage[brazil]{babel}
+\usepackage{fancyhdr}
+
+% Geometria para leitura em tela (página simples, centralizada)
+\usepackage[top=3cm,bottom=3.5cm,left=3cm,right=3cm,
+headsep=1cm,a4paper]{geometry}
+
+\usepackage{amsfonts,amsmath,amsthm,amssymb}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{setspace}
+  \usepackage{booktabs}
+    \usepackage{multirow}
+      \usepackage{quoting}
+\usepackage[font=small,labelfont=bf,textfont=it]{caption} % Estilo de legendas
+
+
+\setstretch{1.17}
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{10pt}  
+
+\usepackage{colortbl}
+\usetikzlibrary{shadows}
+\usepackage[outline]{contour}
+\contourlength{0.1pt}
+\arrayrulecolor{violet!50!black}
+
+% Configuração de cabeçalhos e rodapés elegantes
+\pagestyle{fancy}
+\setlength{\headheight}{14.5pt} % Evita warnings do fancyhdr
+\fancyhf{} % Limpa tudo
+\fancyhead[R]{\thepage} % Número da página na direita
+\fancyhead[L]{\nouppercase{\leftmark}} % Capítulo/Seção na esquerda
+\renewcommand{\headrulewidth}{0.4pt} % Linha superior
+\renewcommand{\footrulewidth}{0pt}   % Sem linha inferior
+
+\usepackage[capitalize]{cleveref}
+\usepackage[most]{tcolorbox}
+\usepackage{imakeidx}
+\usepackage{etoolbox}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=violet!80!black,
+    filecolor=magenta,      
+    urlcolor=violet!70!black,
+    pdftitle={MAC0105 - Fundamentos de Matemática para a Computação},
+}
+
+\makeindex[columns=2, title=Índice Remissivo, intoc]
+
+\Crefname{example}{Exemplo}{Exemplos}
+\Crefname{definition}{Definição}{Definições}
+\Crefname{remark}{Nota}{Notas}
+\Crefname{thm}{Teorema}{Teoremas}
+\Crefname{prop}{Proposição}{Proposições}
+\Crefname{lemma}{Lema}{Lemas}
+\Crefname{fact}{Afirmação}{Afirmações}
+\Crefname{Def}{Definição}{Definições}
+\Crefname{table}{Tabela}{Tabelas}
+\Crefname{section}{Seção}{Seções}
+\Crefname{corollary}{Corolário}{Corolários}
+
+\usepackage[scaled]{helvet} % Fonte sans-serif escalável (Helvetica)
+\usepackage{titlesec}
+
+% Estilo para Capítulos
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\Huge\bfseries\color{violet!80!black}}
+  {\flushright\color{violet!80!black}
+   {\fontsize{26}{26}\selectfont C}{\fontsize{16}{16}\selectfont APÍTULO} \hspace{1ex} 
+   {\fontsize{60}{60}\selectfont\color{violet!60!black}\thechapter}}
+  {1ex}
+  {\titlerule\vspace{2ex}\raggedleft}
+  [\vspace{1ex}\titlerule]
+
+% Estilo para Seções
+\titleformat{\section}
+  {\normalfont\sffamily\Large\bfseries\color{violet!70!black}}
+  {\thesection}{1em}{}
+
+% Estilo para Subseções
+\titleformat{\subsection}
+  {\normalfont\sffamily\large\bfseries\color{black!80}}
+  {\thesubsection}{1em}{}
+\newcounter{sharedteo}[chapter]
+\renewcommand{\thesharedteo}{\thechapter.\arabic{sharedteo}}
+
+\tcbset{
+  mathstyle/.style={
+    enhanced, breakable,
+    colback=gray!3!white, colframe=black,
+    boxrule=0.5mm, arc=3mm, outer arc=3mm, left=2mm, right=2mm, top=5mm, bottom=2mm,
+    before skip=12pt, after skip=12pt,
+    attach boxed title to top left={xshift=5mm, yshift=-\tcboxedtitleheight/2},
+    boxed title style={colback=white, colframe=white, boxrule=0pt, left=1mm, right=1mm, arc=0mm},
+    coltitle=black, fonttitle=\bfseries
+  }
+}
+
+% Definição dos ambientes com contador compartilhado e refstepcounter para fixar labels internos
+\newenvironment{thm}[1][]{%
+  \crefalias{sharedteo}{thm}%
+  \refstepcounter{sharedteo}%
+  \begin{tcolorbox}[mathstyle, title={Teorema \thesharedteo\ifstrempty{#1}{}{ ({\color{violet!80!black}#1})}}]%
+}{\end{tcolorbox}}
+
+\newenvironment{prop}[1][]{%
+  \crefalias{sharedteo}{prop}%
+  \refstepcounter{sharedteo}%
+  \begin{tcolorbox}[mathstyle, title={Proposição \thesharedteo\ifstrempty{#1}{}{ ({\color{violet!80!black}#1})}}]%
+}{\end{tcolorbox}}
+
+\newenvironment{lemma}[1][]{%
+  \crefalias{sharedteo}{lemma}%
+  \refstepcounter{sharedteo}%
+  \begin{tcolorbox}[mathstyle, title={Lema \thesharedteo\ifstrempty{#1}{}{ ({\color{violet!80!black}#1})}}]%
+}{\end{tcolorbox}}
+
+\newenvironment{corollary}[1][]{%
+  \crefalias{sharedteo}{corollary}%
+  \refstepcounter{sharedteo}%
+  \begin{tcolorbox}[mathstyle, title={Corolário \thesharedteo\ifstrempty{#1}{}{ ({\color{violet!80!black}#1})}}]%
+}{\end{tcolorbox}}
+
+\newenvironment{definition}[1][]{%
+  \crefalias{sharedteo}{definition}%
+  \refstepcounter{sharedteo}%
+  \begin{tcolorbox}[mathstyle, colback=white, colframe=gray!40, title={Definição \thesharedteo\ifstrempty{#1}{}{ ({\color{violet!80!black}#1})}}]%
+}{\end{tcolorbox}}
+
+\newenvironment{example}[1][]{%
+  \crefalias{sharedteo}{example}%
+  \refstepcounter{sharedteo}%
+  \begin{tcolorbox}[mathstyle, colframe=gray!40, title={Exemplo \thesharedteo\ifstrempty{#1}{}{ ({\color{violet!80!black}#1})}}]%
+}{\end{tcolorbox}}
+
+\newenvironment{fact}[1][]{%
+  \crefalias{sharedteo}{fact}%
+  \refstepcounter{sharedteo}%
+  \begin{tcolorbox}[mathstyle, title={Afirmação \thesharedteo\ifstrempty{#1}{}{ ({\color{violet!80!black}#1})}}]%
+}{\end{tcolorbox}}
+
+\newenvironment{remark}[1][]{%
+  \crefalias{sharedteo}{remark}%
+  \refstepcounter{sharedteo}%
+  \begin{tcolorbox}[blanker, breakable, left=3mm, borderline west={1mm}{0pt}{red!50!black},
+    before skip=10pt, after skip=10pt,
+    title={Nota \thesharedteo\ifstrempty{#1}{}{ (#1)}}]%
+}{\end{tcolorbox}}
+
+\newenvironment{Quote}
+{%
+  \quoting[leftmargin=1em,rightmargin=0pt]%
+  \noindent\itshape\ignorespaces}
+{\endquoting}
+
+\def\tV{\mathtt{V}}
+\def\tF{\mathtt{F}}
+
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+
+\begin{document}
+\frontmatter
+
+\begin{titlepage}
+\microtypesetup{protrusion=false,expansion=false}
+\begin{tikzpicture}[remember picture,overlay]
+    % Fundo com gradiente suave
+    \shade[top color=violet!15!white, bottom color=white] (current page.south west) rectangle (current page.north east);
+    
+    % Detalhe matemático sutil ao fundo (Marca d'água: Grafo de Andrásfai A3 em TikZ)
+    % Posicionado no canto superior direito para equilíbrio visual
+    \begin{scope}[shift={([xshift=-5cm, yshift=-5cm]current page.north east)}, opacity=0.08, color=violet!70!black]
+        \foreach \i in {0,...,10} {
+            \coordinate (v\i) at ({360/11 * \i + 90}:4.5cm);
+        }
+        \foreach \i in {0,...,10} {
+            % Conectando aos 4 vizinhos mais distantes (distâncias 4 e 5 em um ciclo de 11)
+            \pgfmathsetmacro{\targetA}{mod(\i+4, 11)}
+            \pgfmathsetmacro{\targetB}{mod(\i+5, 11)}
+            \draw[line width=0.8pt] (v\i) -- (v\targetA);
+            \draw[line width=0.8pt] (v\i) -- (v\targetB);
+        }
+    \end{scope}
+
+    % Barra vertical dupla
+    \draw[line width=2.5pt, color=violet!60!black] ([xshift=4cm, yshift=-2.5cm]current page.north west) -- ([xshift=4cm, yshift=2.5cm]current page.south west);
+    \draw[line width=0.8pt, color=violet!30!black] ([xshift=3.75cm, yshift=-4.5cm]current page.north west) -- ([xshift=3.75cm, yshift=4.5cm]current page.south west);
+
+    % Título alinhado à barra
+    \node[align=left, anchor=west] at ([yshift=3cm, xshift=4.5cm]current page.west) {
+        \begin{minipage}{14cm}
+            \fontsize{40}{50}\selectfont\sffamily\color{violet!80!black}
+            {\mdseries Um passeio pela} \\[0.15em]
+            \contour{black}{\bfseries Matemática}
+        \end{minipage}
+    };
+    
+    % Autores alinhados à barra
+    \node[align=left, anchor=south west] at ([xshift=4.5cm, yshift=4cm]current page.south west) {
+        \Large\sffamily\color{black!85}\textbf{Walner Mendonça} \normalsize (UFC) \\[0.6em]
+        \Large\sffamily\color{black!85}\textbf{Guilherme Mota} \normalsize (USP)
+    };
+
+    % Data alinhada à barra, no topo
+    \node[align=left, anchor=north west] at ([xshift=4.5cm, yshift=-3.5cm]current page.north west) {
+        \large\sffamily\color{violet!70!black}\uppercase{Março de 2026}
+    };
+\end{tikzpicture}
+\microtypesetup{protrusion=true,expansion=true}
+\end{titlepage}
+
+\mainmatter
+
+\tableofcontents
+
+\chapter*{Prefácio}
+\addcontentsline{toc}{chapter}{Prefácio}
+
+Neste documento você encontrará as notas de aula da disciplina MAC0105 -
+Fundamentos de Matemática para a Computação. O objetivo principal deste material
+é fornecer a base matemática e formal, além do raciocínio rigoroso, necessários
+para o estudo da Ciência da Computação. Mais do que isso, esperamos que você
+leitor(a) consiga apreciar a beleza e a importância da matemática.
+
+Ao longo da leitura destas notas, você será apresentado(a) a conceitos
+essenciais. Iniciaremos com a compreensão do que constitui uma \emph{prova
+matemática}, seguida pelos estudos de \emph{conjuntos}, em que introduziremos
+alguns elementos básicos para trabalharmos. Feito isso, discutimos um pouco de
+\emph{lógica proposicional} e nos aprofundaremos em diversos \emph{métodos de
+provas}, estratégias que utilizaremos para conseguir demonstrar os resultados.
+Além disso, nos aprofundaremos no estudo mais detalhado de \emph{predicados e
+quantificadores}.
+
+Avançando no conteúdo, exploraremos as estruturas e relações entre elementos por
+meio do estudo de \emph{relações} e \emph{funções}. Veremos também técnicas de
+contagem fundamentais, como o \emph{Princípio da Casa dos Pombos}, e uma
+poderosa ferramenta de demonstração, a \emph{indução matemática}, o que encerra
+a primeira metade do curso.
+
+Na segunda metade do curso, detalharemos propriedades estruturais essenciais
+através do estudo de \emph{relações de equivalência}, \emph{classes de
+equivalência e partições}, além de introduzir conceitos de \emph{aritmética
+modular}. Em seguida, apresentamos \emph{ordens e fechos}, e também
+\emph{sequências e subsequências}. Por fim, consolidaremos as noções sobre
+tamanhos de conjuntos e o conceito de infinito discutindo a separação entre
+\emph{conjuntos enumeráveis e não enumeráveis}.
+
+Esperamos que este material sirva como um guia sólido para a sua jornada no
+aprendizado da matemática e suas aplicações.
+
+\chapter{Primeiras provas matemáticas}
+
+Um ponto fundamental na Matemática é a linguagem. É através da linguagem que nos
+comunicamos, que expressamos ideias e construímos conhecimento. Neste primeiro
+capítulo, nosso objetivo é nos familiarizarmos com a linguagem que vamos
+utilizar para expressar ideias matemáticas e, mais importante, aprendermos a
+pensar como matemáticos. O foco central desta jornada será adquirir um
+conhecimento sólido, desenvolver o raciocínio matemático e o aprendizado das
+demonstrações matemáticas, enquanto exploramos diversos exemplos envolvendo
+conceitos matemáticos fundamentais. Demonstrar um resultado matemático não é
+apenas aplicar regras, mas sim contar uma história lógica e irrefutável que
+convence o leitor da verdade de uma afirmação. Sempre que possível, queremos
+obter uma prova que seja a mais clara e elegante possível. Para ilustrar essa
+arte, começaremos com alguns exemplos simples e clássicos.
+
+Para mergulhar de fato na matemática, algumas dicas iniciais são essenciais.
+Primeiramente, leia bastante sobre os assuntos estudados e faça muitos
+exercícios. A matemática exige reflexão profunda: pense e repense muito sobre
+cada conceito, tentando aproveitar o processo.
+
+Questione constantemente e nunca aceite um argumento sem que você o entenda
+perfeitamente. O objetivo não é memorizar nada, mas sim aprender genuinamente.
+Ao longo desse processo, busque desenvolver a sua intuição, mas sempre com
+cuidado rigoroso para não se enganar. Por fim, a matemática é uma construção
+coletiva: pergunte, discorde e discuta as ideias com seus colegas.
+
+
+\section{Somando inteiros positivos}
+
+Um primeiro exemplo que discutimos aqui é um clássico conhecido da maioria de
+nós. Dado um número inteiro positivo $n$, como podemos determinar o valor da
+soma dos primeiros $n$ números inteiros positivos? Em outras palavras, qual o
+valor de $1 + 2 + \dots + n$? 
+
+Alguém pode se sentir tentado a responder imediatamente que o resultado é fácil,
+pois é dado pela soma dos elementos de uma progressão aritmética de razão 1. Mas isso
+requer saber o significado de progressão aritmética e também alguma fórmula que
+dê o valor dessa progressão. Proponho aqui que demos um passo atrás e evitemos
+alguns conceitos que não discutimos ainda e, mais ainda, que evitemos fórmulas
+prontas. 
+
+\subsection{Uma primeira prova}
+Um primeiro passo para começar a desenvolver as ideias para resolver a questão é
+talvez tentar visualizar de uma forma mais clara essa soma. Escrever exemplos
+para valores pequenos de $n$ pode nos ajudar a entender melhor o problema,
+desenhar algumas figuras também pode ajudar a entender melhor o que está por    
+trás da questão. Comecemos desenhando os números que estamos somando como
+bolinhas, linha por linha, para um dado $n$ qualquer. Trabalhar com valores
+pequenos de $n$ pode ser útil para trabalhar nossa intuição sobre o problema,
+mas pensar de forma geral nos ajuda a pensar de forma abstrata e entender melhor
+o problema. Considere a visualização descrita na
+Figura~\ref{fig:sum_n_integers}.
+
+\begin{figure}[h]
+\begin{center}
+\scalebox{0.6}{
+\begin{tikzpicture}[scale=1]
+    % Primeira linha
+    \node at (-6, -1) {\Large{1}};
+    \draw[very thick] (0, -1) circle (0.18);
+    
+    % Segunda linha
+    \node at (-6, -2) {\Large{2}};
+    \draw[very thick, fill=red] (-0.5, -2) circle (0.18);
+    \draw[very thick] (0.5, -2) circle (0.18);
+    
+    % Terceira linha
+    \node at (-6, -3) {\Large{3}};
+    \draw[very thick] (-1, -3) circle (0.18);
+    \draw[very thick, fill=blue] (0, -3) circle (0.18);
+    \draw[very thick, fill=green] (1, -3) circle (0.18);
+    
+    % Quarta linha
+    \node at (-6, -4) {\Large{4}};
+    \draw[very thick] (-1.5, -4) circle (0.18);
+    \draw[very thick] (-0.5, -4) circle (0.18);
+    \draw[very thick] (0.5, -4) circle (0.18);
+    \draw[very thick] (1.5, -4) circle (0.18);
+    
+    % Reticencias verticais
+    \node at (-6, -5.2) {\Huge$\vdots$};
+    \node at (0, -5.2) {\Huge$\vdots$};
+
+    % Linha n
+    \node at (-6, -6.5) {\Large{$n$}};
+    \foreach \col in {-2.75, -1.75} {
+        \draw[very thick] ({\col}, -6.5) circle (0.18);
+    }
+    \foreach \col in {1.75, 2.75} {
+        \draw[very thick] ({\col}, -6.5) circle (0.18);
+    }
+    \node at (0, -6.5) {\Large\dots};
+    
+    % Linha separadora
+    \draw[ultra thick] (-4.8, -7) -- (4.8, -7);
+  
+    % Linha n + 1
+    \node at (-6, -7.5) {\Large{$n+1$}};
+    \draw[very thick, fill=red] (-3.25, -7.5) circle (0.18); % Primeira bolinha vermelha
+    \draw[very thick, fill=blue] (-2.25, -7.5) circle (0.18); % Segunda bolinha azul
+    \draw[very thick, fill=green] (-1.25, -7.5) circle (0.18); % Terceira bolinha verde
+    \draw[very thick] (1.25, -7.5) circle (0.18);
+    \draw[very thick, draw=red, fill=blue] (2.25, -7.5) circle (0.18); % Penúltima bolinha
+    \draw[very thick, draw=blue, fill=green] (3.25, -7.5) circle (0.18); % Última bolinha (azul esquerda e verde direita chegam aqui)
+    \node at (0, -7.5) {\Large\dots};
+    
+    % Diagonais
+    \draw[very thick, red] (-0.5, -2) -- (-3.25, -7.5); % Vermelha esquerda
+    \draw[very thick, red] (-0.5, -2) -- (2.25, -7.5);  % Vermelha direita
+    \draw[very thick, blue] (0, -3) -- (-2.25, -7.5);   % Azul esquerda
+    \draw[very thick, blue] (0, -3) -- (2.25, -7.5);    % Azul direita
+    \draw[very thick, green] (1, -3) -- (-1.25, -7.5);  % Verde esquerda
+    \draw[very thick, green] (1, -3) -- (3.25, -7.5);   % Verde direita
+\end{tikzpicture}
+}
+\end{center}
+\caption{Uma visualização de $1 + 2 + \dots + n$ objetos, seguido de uma linha com $n+1$ objetos.}
+\label{fig:sum_n_integers}
+\end{figure}
+
+Perceba que para cada uma das bolinhas nas primeiras $n$ linhas, se traçamos as
+duas diagonais principais, uma à esquerda e outra à direita, até a linha
+${n+1}$, estamos associando cada uma das bolinhas nas $n$ primeiras linhas a um
+único par de bolinhas na linha $n+1$. Assim, conseguimos perceber que a
+quantidade de bolinhas nas $n$ primeiras linhas, que é exatamente $1 + 2 + \dots
++ n$, é exatamente igual à quantidade de pares de bolinhas que temos na linha
+$n+1$, que contém $n+1$ bolinhas. Mas quanto é essa quantidade de pares?
+Dado um conjunto $A$ com $n$ elementos, denotamos por $\binom{n}{2}$ a
+quantidade de formas de escolhermos dois elementos distintos de $A$ e dizemos
+\emph{$n$ escolhe $2$} para nos referir ao valor de $\binom{n}{2}$.
+
+Note agora que a quantidade de pares de bolinhas que queremos obter é exatamente
+$\binom{n+1}{2}$. Mas de quantos modos podemos formar pares de um conjunto de
+$n+1$ elementos? Bem, podemos primeiramente escolher um elemento $a$ de um total
+de $n+1$ elementos, e o segundo elemento $b$ pode ser escolhido de um total de
+$n$ elementos, uma vez que $a$ já foi escolhido. Essa análise nos dá um total de
+$n(n+1)$ pares. Porém, poderíamos ter escolhido primeiro $b$ e depois $a$ na
+contagem que fizemos, de modo que contamos cada possível par, como o par
+$\{a,b\}$, duas vezes. Assim, o total de pares possíveis é na verdade
+$\frac{(n+1)n}{2}$, de modo que acabamos de finalizar nossa primeira
+demonstração, que $\binom{n+1}{2} = \frac{(n+1)n}{2}$, e temos nosso primeiro
+resultado abaixo. Uma afirmação verdadeira é chamada de \emph{Teorema}.
+\begin{thm}
+Para todo inteiro $n \ge 1$, temos que
+$$
+1 + 2 + 3 + \dots + n = \frac{n(n+1)}{2} = \binom{n+1}{2}.
+$$
+\end{thm}
+A prova acima é uma prova elegante, que envolve uma observação esperta, mas não
+é a mais simples que podemos obter. Para cada resultado matemático podem existir
+diversas provas diferentes, e cada uma delas lança luz sobre uma técnica
+diferente, ou sobre alguma ideia ou estratégia que talvez possa ser aplicada em
+outros problemas.
+
+
+\subsection{Uma prova algébrica}
+
+A história (talvez apócrifa) conta que Carl Friedrich Gauss, ainda quando era
+uma criança, deduziu a soma dos primeiros $n$ inteiros positivos ao ter sido
+solicitado a somar os números de 1 a 100.
+
+A ideia de Gauss surge naturalmente quando visualizamos a soma em que estamos
+interessados de duas formas diferentes. Seja $S_n = 1 + 2 + \dots + n$. Podemos
+escrever $S_n$ das seguintes formas:
+\begin{alignat*}{6}
+    S_n &= 1 &&+\ \ \ \ \textcolor{red}{2} &&+\ \ \ \ \textcolor{green!60!black}{3} &&+ \dots &&+ \textcolor{blue}{(n-1)} &&+ \textcolor{orange!80!black}{n}, \\
+    S_n &= n &&+ \textcolor{red}{(n-1)} &&+ \textcolor{green!60!black}{(n-2)}
+    &&+ \dots &&+ \ \ \ \ \textcolor{blue}{2}&&+ \textcolor{orange!80!black}{1}.
+\end{alignat*}
+Somando as duas igualdades acima, ``coluna por coluna'', notamos que cada par
+soma exatamente $(n+1)$. Assim, como a soma $S_n$ tem $n$ termos, obtemos 
+$$
+2S_n = (n+1) + (n+1) + \dots + (n+1) = n(n+1),
+$$
+o que conclui a nossa prova, uma vez que implica
+$$
+S_n = \frac{n(n+1)}{2} = \binom{n+1}{2}.
+$$
+
+
+\subsection*{Uma prova combinatória}
+Na Combinatória, é comum provar igualdades algébricas mostrando que ambos os
+lados da igualdade representam a quantidade de elementos em um mesmo conjunto,
+mas vistos de formas diferentes.
+
+Seja $C = \{1,2,\dots,n+1\}$ um conjunto com $n+1$ elementos. O conjunto cujos elementos vamos contar de duas maneiras diferentes é o conjunto $S$ de todos os pares de elementos de $C$. Vamos contar os elementos de $S$ de duas formas diferentes. Por definição, sabemos que
+\begin{equation}
+\label{eq:sn}
+|S| = \binom{n+1}{2}.
+\end{equation}
+Por outro lado, em todo elemento $\{i,j\}$ de $S$ (cada elemento de $S$ é um
+par de elementos de $C$, não se esqueça), existe um elemento que é maior que o
+outro. Assim, podemos contar os elementos de $S$ da seguinte forma: primeiro
+escolhemos o maior elemento do par, digamos $i$, que pode ser qualquer um dos
+$n+1$ elementos de $C$, o que nos dá $n+1$ escolhas para o maior elemento do
+par. Uma vez escolhido $i$, precisamos ver de quantas formas podemos escolher o
+menor elemento do par, digamos $j$. Mas a quantidade de escolhas para $j$
+depende de qual foi o valor de $i$ que escolhemos. Mas para qualquer $i$ com $1
+\leq i\leq n+1$ que foi escolhido, temos exatamente $i-1$ escolhas para $j$.
+Portanto, o total de pares é dado por
+$$ 
+|S| = \sum_{i=1}^{n+1} (i-1) = 0 + 1 + 2 + \dots + n.
+$$
+Mas note que juntamente com~\eqref{eq:sn}, a igualdade acima nos dá
+$$ 
+1 + 2 + \dots + n = \binom{n+1}{2},
+$$
+o que conclui nossa prova.
+
+
+\subsection{Uma prova diferente}
+
+Vamos partir agora para uma última prova, que inclui conceitos mais avançados,
+mas que já podemos abordar agora de uma forma natural. Lembre que $S_n = 1 +
+2 + \dots + n$. Em todas as provas anteriores, assumimos que $n$ era um inteiro
+positivo e nada mais. Feito isso, conseguimos concluir que para qualquer $n$ que
+seja inteiro positivo, temos que $S_n = \frac{n(n+1)}{2}$. 
+
+Caso tivéssemos tempo infinito à nossa disposição, poderíamos verificar que o
+resultado vale para $n=1$, isto é, que $1 = \frac{(1+1)1}{2}$, e assim por diante;
+verificamos que para $n=2$, $1+2 = 3 = \frac{(2+1)2}{2}$, e assim
+sucessivamente. Mas como esse não é o caso, essa estratégia não tem chances de
+funcionar. Mas pensemos na seguinte estratégia: já verificamos que o resultado é
+válido para $n=1$, de modo que podemos assumir que $n \geq 2$. Agora,
+\emph{suponha} que o resultado seja válido para $n-1$. Ou seja, assumimos que
+\begin{equation}
+\label{eq:inducao_fraca_hipotese}
+S_{n-1} = 1 + 2 + \dots + (n-1) = \frac{n(n-1)}{2}.
+\end{equation}
+Vamos agora prosseguir para mostrar que  $S_n = 1 + 2 + \dots + n =
+\frac{(n+1)n}{2}$. Mas ao observar $S_n$ com atenção, notamos que 
+\begin{align*}
+    S_n &= (1 + 2 + \dots + (n-1)) + n\\
+        &= S_{n-1} + n.
+\end{align*}
+Mas por~\eqref{eq:inducao_fraca_hipotese}, podemos substituir $S_{n-1}$ na
+última igualdade por~$\frac{n(n-1)}{2}$, obtendo 
+$$
+S_n = \frac{n(n-1)}{2} + n = \frac{n(n-1) + 2n}{2} = \frac{(n+1)n}{2}.
+$$
+
+
+
+
+
+
+\section{Trabalhando a intuição}
+
+Vamos analisar brevemente alguns problemas que têm a capacidade de nos
+fazer pensar com calma e trabalhar nossa intuição matemática, seja nos forçando
+a observar com calma as sutilezas do problema, seja nos mostrando que a intuição
+pode nos enganar, ou mesmo nos obrigando a traçar alguma estratégia para
+conseguir avançar no problema.
+
+\subsection{Um desafio linguístico}
+
+Imagine que você está conversando com os amigos em uma noite tranquila em
+Recife, e de repente um amigo solta a seguinte frase: "Percebi que a palavra
+`Pernambuco' não tem letras repetidas. Qual será o tamanho da maior palavra que
+conseguimos formar em português que não tem letras repetidas?".
+Como podemos ter uma ideia inicial para trabalhar nessa questão? Bem, uma
+estratégia inicial é tentar encontrar palavras que não têm letras repetidas.
+Mas nosso cérebro teria muito trabalho em buscar uma dessas palavras dentre
+todas que conhecemos. Precisamos de uma estratégia que restrinja o conjunto de
+palavras que queremos buscar. 
+
+Uma ideia é tentar utilizar todas as vogais, para nos permitir ter muitas
+sílabas. Nosso ponto de partida é conseguir uma palavra com mais de 10 letras,
+que é o total de letras de `Pernambuco'. Note que `Pernambuco' nem contém todas
+as vogais, de modo que devemos conseguir palavras maiores.
+
+Após pensar um pouco, possivelmente chegamos a palavras como `computáveis' ou
+`republicano', que possuem 11 letras. Mas notando que `computáveis' está no
+plural, obviamente podemos fazer o mesmo com `republicano', obtendo
+`republicanos', que possui 12 letras. Temos então uma palavra com 12 letras sem
+repetições. Mas ok, será que conseguimos encontrar uma palavra maior? Podemos
+adicionar ao rol de regras que estamos aplicando às palavras que estamos
+buscando o seguinte: queremos palavras que, além de ter todas as vogais, estejam
+no plural (terminando com `s') e, para garantir a possibilidade de plural, não
+podem ter `s' no meio da palavra. 
+
+Esse é um problema em que não iremos provar que não existe uma palavra com mais letras
+do que a maior que encontrarmos, pois certamente podemos formar palavras
+respeitando as regras do português, mas que ainda nem mesmo existem. Por
+exemplo, `blandrifusteco' é uma palavra que respeita as regras do português, mas
+que não existe (e tem 14 letras). Mas voltando ao mundo real, das palavras que
+existem, será que conseguimos uma palavra com 13 letras utilizando o refinamento
+de regras que propomos? A resposta é sim! A palavra `penduricalhos' tem 13
+letras, todas distintas (contém também todas as vogais e é um plural, mas não
+precisamos disso). Com algum esforço maior, notamos que o diminutivo
+do particípio plural de expurgar é `expurgadinhos', que tem 13 letras, todas
+distintas. Você consegue obter alguma outra palavra com 13 letras sem
+repetições?
+
+
+
+
+\subsection{Um problema sobre chapéus}
+
+Considere a situação em que quatro prisioneiros, $A, B, C$ e $D$, estão em um
+corredor. Três deles ($A, B$ e $C$) estão em fila, $A$ atrás de $B$, que está
+atrás de $C$, que está de frente para uma parede. O quarto prisioneiro, $D$,
+está do outro lado dessa parede e não pode ver nem ser visto pelos outros. Dessa
+forma, $A$ consegue ver os chapéus de $B$ e $C$; $B$ consegue ver apenas o
+chapéu de $C$, que não vê o chapéu de ninguém; $D$, que está do outro lado da
+parede, não vê o chapéu de ninguém. Sabe-se que há dois chapéus azuis e dois
+vermelhos, e os prisioneiros conhecem essa distribuição. Eles não podem falar
+nada a não ser a cor do seu próprio chapéu, caso saibam. Não podem se comunicar
+de maneira nenhuma e precisam sempre olhar para frente. Eles têm alguns minutos
+para que um deles fale a cor do próprio chapéu, situação em que todos são
+libertados! Porém, caso o tempo se esgote ou algum prisioneiro fale a cor errada
+do seu próprio chapéu, todos os prisioneiros serão executados.
+ Antes de destrinchar a solução correta, vamos avaliar alguns instintos e pensamentos iniciais comuns, mas equivocados, sobre esse problema.
+\begin{enumerate}
+    \item \emph{``É impossível, pois ninguém tem informações suficientes de
+    início.''} Muitas pessoas desistem do problema rapidamente, argumentando que
+    nem $C$ nem $D$ veem nada, $B$ vê apenas um chapéu (o que o deixa com duas
+    possibilidades para o seu próprio chapéu), e $A$ vê dois chapéus (mas se
+    forem um de cada cor, não terá certeza do seu próprio chapéu). O erro aqui é
+    assumir que o jogo acaba no primeiro instante, quando cada prisioneiro
+    analisa a informação que recebe de sua visão, ignorando a atitude dos outros
+    prisioneiros. Como a regra do jogo permite que alguns minutos se passem, o
+    silêncio de algum prisioneiro após um pequeno tempo pode dar alguma
+    informação importante.
+
+    \item \emph{``O prisioneiro A é a única esperança de salvação.''} Como $A$
+    é o único que enxerga o maior número de chapéus (dois), é natural pensar que
+    toda a responsabilidade cai sobre ele. O problema desse argumento é não
+    perceber que $B$ possui uma vantagem tática: ele pode não ganhar muita
+    informação com o que está vendo, mas pode escutar o que o prisioneiro $A$
+    faz... ou, na verdade, o que $A$ \emph{não faz}.
+\end{enumerate}
+
+Para resolver esse enigma, precisamos analisar a situação passo a passo, do
+ponto de vista de alguns prisioneiros. Comecemos com $A$, que pode ver os
+chapéus de $B$ e $C$. Como há exatamente dois chapéus de cada cor (vermelhos e
+azuis), se $A$ visse que $B$ e $C$ têm chapéus da \emph{mesma cor}, ele
+saberia imediatamente que o seu é vermelho (já que os dois azuis se esgotaram).
+Nessa situação, $A$ prontamente falaria a cor do seu chapéu e salvaria a todos.
+
+No entanto, suponha que um minuto se passe e \emph{$A$ permaneça em silêncio}.
+O que esse silêncio significa? Transmite a todos (em especial a $B$) uma
+informação vital: $A$ não viu dois chapéus da mesma cor e não consegue ter
+certeza da cor de seu próprio chapéu. Logo, $A$ está necessariamente vendo um
+chapéu azul e um vermelho nas cabeças de $B$ e $C$. Isso significa que $B$ e $C$
+obrigatoriamente têm chapéus de \emph{cores diferentes}. O prisioneiro $B$,
+que é uma pessoa esperta e conhece as regras, rapidamente deduz isso. Com essa
+nova informação em mente, a tarefa de $B$ se torna trivial: ele só precisa olhar
+para a cabeça de $C$. Se $C$ estiver usando um chapéu vermelho, $B$ sabe que o
+seu só pode ser azul. Se $C$ estiver usando um chapéu azul, $B$ sabe que o seu
+só pode ser vermelho. Assim, $B$ consegue salvar a todos.
+
+Portanto, a partir da dedução de que $A$ não pôde responder, o prisioneiro $B$
+consegue descobrir com $100\%$ de certeza a exata cor do seu próprio chapéu, o
+que garante a liberdade de todos. 
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=1.2, thick]
+        % Parede
+        \draw[fill=gray!40, draw=black, very thick] (0,-1) rectangle (0.5,2.5);
+        \node[rotate=90] at (0.25, 0.75) {\footnotesize \textbf{Parede}};
+
+        % Estilo para prisioneiros
+        \tikzset{
+            prisioneiro/.pic={
+                % Corpo e listras (roupa de prisioneiro)
+                \begin{scope}
+                    \clip (0,0) ellipse (0.35 and 0.45);
+                    \draw[fill=gray!10] (0,0) ellipse (0.35 and 0.45);
+                    \foreach \y in {-0.4,-0.2,0,0.2,0.4} {
+                        \draw[very thick] (-0.4,\y) -- (0.4,\y);
+                    }
+                \end{scope}
+                % Contorno do corpo
+                \draw[very thick] (0,0) ellipse (0.35 and 0.45);
+                
+                % Rosto fofinho
+                \draw[fill=white, very thick] (0,0.6) circle (0.28);
+                \filldraw (-0.1,0.65) circle (0.04); % olho esquerdo
+                \filldraw (0.1,0.65) circle (0.04);  % olho direito
+                \draw[thick] (-0.1,0.55) to[out=-60,in=-120] (0.1,0.55); % sorriso
+            }
+        }
+
+        % Desenho dos prisioneiros e chapéus
+        % A = Azul
+        \coordinate (A) at (-4.5, 0);
+        \path (A) pic {prisioneiro};
+        \draw[fill=blue!60, very thick, rounded corners=1pt] (A) ++(-0.28,0.85) -- ++(0.56,0) -- ++(-0.28,0.8) -- cycle;
+        \node at (-4.5, -0.8) {\Large \textbf{A}};
+
+        % B = Vermelho
+        \coordinate (B) at (-3.0, 0);
+        \path (B) pic {prisioneiro};
+        \draw[fill=red!60, very thick, rounded corners=1pt] (B) ++(-0.28,0.85) -- ++(0.56,0) -- ++(-0.28,0.8) -- cycle;
+        \node at (-3.0, -0.8) {\Large \textbf{B}};
+
+        % C = Azul
+        \coordinate (C) at (-1.5, 0);
+        \path (C) pic {prisioneiro};
+        \draw[fill=blue!60, very thick, rounded corners=1pt] (C) ++(-0.28,0.85) -- ++(0.56,0) -- ++(-0.28,0.8) -- cycle;
+        \node at (-1.5, -0.8) {\Large \textbf{C}};
+
+        % D = Vermelho
+        \coordinate (D) at (2.0, 0);
+        \path (D) pic {prisioneiro};
+        \draw[fill=red!60, very thick, rounded corners=1pt] (D) ++(-0.28,0.85) -- ++(0.56,0) -- ++(-0.28,0.8) -- cycle;
+        \node at (2.0, -0.8) {\Large \textbf{D}};
+
+       
+        
+    \end{tikzpicture}
+    \caption{Ilustração do problema dos chapéus. $A$ vê $B$ e $C$, mas não $D$. $B$ vê $C$. O prisioneiro $C$ vê apenas a parede e $D$ está isolado.}
+    \label{fig:chapéus}
+\end{figure}
+
+
+\subsection{O problema de Monty Hall}
+Discutiremos agora um problema clássico da década de 1970: um participante de um
+\textit{programa de auditório} escolhe uma entre três portas, digamos, $A$, $B$
+e $C$. Atrás de uma delas há um prêmio, e atrás das outras, há bodes. A
+probabilidade de o prêmio estar na porta $A$, $B$ ou $C$ é de $1/3$. Após o
+participante fazer sua escolha inicial (digamos, a porta $A$), o apresentador,
+que sabe o que há atrás das portas, abre uma das outras duas portas, aquela que
+contém um bode (digamos, a porta $B$). Ele então pergunta: \textit{"Você quer
+trocar para a porta $C$ ou mantém sua escolha na porta $A$?"}.
+
+Antes de apresentarmos a solução correta, mais uma vez é instrutivo discutirmos
+alguns pensamentos comuns, porém incorretos, que a maioria das pessoas tem ao se
+deparar com esse problema pela primeira vez:
+\begin{enumerate}
+    \item \emph{``Quando restam apenas duas portas, a chance é de $50\%$ para
+    cada uma.''} Esse é certamente um dos erros mais comuns. A intuição nos diz
+    que, como há apenas duas opções restantes (a porta escolhida e a porta que
+    continua fechada) e um prêmio, as chances devem ser iguais. O erro aqui está
+    em assumir que a ação do apresentador alterou a probabilidade da porta
+    escolhida inicialmente, ou que ambas as portas restantes são simétricas na
+    forma como a informação foi revelada.
+    \item \emph{``O apresentador não adiciona nenhuma informação nova sobre a
+    minha escolha ao abrir a porta com o bode.''} Outro pensamento comum é achar
+    que o fato de o apresentador revelar um bode simplesmente não muda nada sobre
+    a nossa aposta inicial. A falha nesse raciocínio é ignorar que o
+    apresentador \emph{não faz uma escolha aleatória}. Ele é obrigado a abrir
+    uma porta que contenha um bode e que não seja a porta que o participante
+    escolheu. Essa ação deliberada fornece uma informação crucial para o jogo.
+\end{enumerate}
+
+Talvez contraintuitivamente para algumas pessoas, a resposta correta é
+\emph{sim, é melhor trocar!} Também contraintuitivamente, como discutido
+acima, a chance de vitória não é de $50\%$ para cada porta. Na verdade, com a
+estratégia de sempre trocar de porta, a probabilidade de vitória é de incríveis
+$2/3$. Vamos entender isso em detalhes. Ao escolher uma porta no início
+(digamos, a porta A), a probabilidade de nela estar o prêmio é de $1/3$.
+Consequentemente, a probabilidade de o prêmio estar em \emph{alguma das outras
+duas portas} (portas B ou C) é de $2/3$. Até aí, tudo bem. Se o jogo se
+encerrasse aí, a chance de vitória seria de $1/3$ e a de derrota seria $2/3$.
+
+Mas o jogo não se encerra aqui. O apresentador abre a porta $B$ para revelar um
+bode e agora tomamos a decisão de trocar de porta. Se o prêmio estivesse na
+porta $A$, que escolhemos inicialmente, ao mudar de porta certamente perderíamos
+o jogo. Por outro lado, se o prêmio não está na porta $A$, e o apresentador
+abriu a porta $B$, que contém um bode, ao mudar de porta certamente escolheremos
+a porta $C$, que contém o prêmio. Portanto, se inicialmente escolhemos a porta
+com prêmio, nós perdemos. Por outro lado, se inicialmente escolhemos a porta
+errada nós ganhamos. Portanto, as probabilidades de vitória e derrota se
+invertem e temos $2/3$ de chance de vitória caso optemos por mudar de porta.
+
+
+
+
+\subsection{Um problema sobre amigos e estranhos}
+Deixamos para o final desta seção um problema que traduz bem a ideia de uma    
+belíssima área conhecida como Teoria de Ramsey, cujo ponto fundamental é a ideia
+de que `não existe caos completo', no sentido de que, se uma determinada
+estrutura for grande o suficiente, certamente existem subestruturas que respeitam uma
+determinada propriedade. Considere a questão a seguir: Qual a menor quantidade
+de pessoas necessárias em uma sala para garantirmos que existam $3$ pessoas que
+se conheçam todas entre si ou $3$ pessoas em que nenhuma delas se conheça?  
+
+Antes de resolver o problema, vamos convertê-lo em algum problema que nos
+permita estruturar as ideias mais facilmente. Podemos simplesmente representar
+as pessoas como `bolinhas' e as relações de conhecimento (se conhecem ou não)
+como segmentos ligando duas bolinhas. Caso duas pessoas se conheçam, vamos
+conectar as duas bolinhas correspondentes com um segmento azul; caso contrário,
+conectaremos com um segmento vermelho. Portanto, o problema original se
+transforma no seguinte problema: determinar o menor número $n$ tal que para
+quaisquer maneiras que pintarmos os segmentos entre todos os pares de um
+conjunto com $n$ bolinhas com vermelho e azul, sempre existe um triângulo todo
+azul ou todo vermelho.
+
+Ao tentar resolver esse problema, rapidamente notamos que $3$ ou $4$ não é a
+resposta certa. De fato, observando com cuidado, percebemos que nem mesmo $5$ é
+a resposta certa, pois existe uma forma de colorir os segmentos entre as $5$
+bolinhas de forma que não exista um triângulo todo azul ou todo vermelho. Veja o
+exemplo da Figura~\ref{fig:k5Ramsey}.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=1.4,  
+                        bolinha/.style={circle, draw=black, fill=gray!10, thick, inner sep=2pt, minimum size=6mm, font=\small\bfseries}]
+        
+        % --- K3 ---
+        \begin{scope}[xshift=-3.5cm, yshift=-0.25cm]
+            \node[bolinha] (v1) at (90:1) {$1$};
+            \node[bolinha] (v2) at (210:1) {$2$};
+            \node[bolinha] (v3) at (330:1) {$3$};
+            
+            \draw[line width=1.5pt, blue] (v1) -- (v2);
+            \draw[line width=1.5pt, blue] (v2) -- (v3);
+            \draw[line width=1.5pt, red] (v3) -- (v1);
+        \end{scope}
+
+        % --- K4 ---
+        \begin{scope}[xshift=0cm]
+            \node[bolinha] (u1) at (135:1) {$1$};
+            \node[bolinha] (u2) at (45:1) {$2$};
+            \node[bolinha] (u3) at (315:1) {$3$};
+            \node[bolinha] (u4) at (225:1) {$4$};
+            
+            % Arestas azuis: 3 lados do quadrado (4-1, 1-2, 2-3) -> caminho azul
+            \draw[line width=1.5pt, blue] (u4) -- (u1) -- (u2) -- (u3);
+            
+            % Arestas vermelhas: 1 lado do quadrado e 2 diagonais (1-3, 3-4, 4-2) -> caminho vermelho
+            \draw[line width=1.5pt, red] (u1) -- (u3) -- (u4) -- (u2);
+
+       
+        \end{scope}
+
+        % --- K5 ---
+        \begin{scope}[xshift=3.5cm]
+            \node[bolinha] (w1) at (90:1) {$1$};
+            \node[bolinha] (w2) at (18:1) {$2$};
+            \node[bolinha] (w3) at (306:1) {$3$};
+            \node[bolinha] (w4) at (234:1) {$4$};
+            \node[bolinha] (w5) at (162:1) {$5$};
+            
+            % Arestas azuis: ciclo externo (C5)
+            \draw[line width=1.5pt, blue] (w1) -- (w2) -- (w3) -- (w4) -- (w5) -- (w1);
+            
+            % Arestas vermelhas: estrela interna (C5 cruzado)
+            \draw[line width=1.5pt, red] (w1) -- (w3) -- (w5) -- (w2) -- (w4) -- (w1);
+
+  
+        \end{scope}
+        
+    \end{tikzpicture}
+    \caption{Colorações sem triângulos monocromáticos.}
+    \label{fig:k5Ramsey}
+\end{figure}
+
+A resposta para nossa pergunta é $6$ pessoas. Para demonstrar esse fato,
+note que já excluímos o caso em que temos menos de 6 pessoas, de modo que basta
+mostrar que 6 pessoas é suficiente. Assim, selecione um grupo qualquer de 6
+pessoas e escolha uma das pessoas, digamos, Joana. Ainda existem outras $5$
+pessoas, as quais vamos separar em dois grupos, aquelas que conhecem Joana e as que
+não conhecem. Mas perceba que, como existem 5 pessoas e dois grupos, certamente
+(reflita) um desses dois grupos tem pelo menos 3 pessoas. Ou seja, Joana conhece
+pelo menos 3 pessoas, ou desconhece pelo menos 3 pessoas.
+
+Suponha, sem perda de generalidade, que Joana conheça 3 pessoas: Helena, Carlos
+e Pedro. Agora, vamos concentrar nossas atenções somente nessas 3 pessoas. Se
+duas delas se conhecerem (por exemplo, Helena e Carlos), então Joana, Helena e
+Carlos formam um trio onde todos se conhecem. Caso contrário, se nenhuma delas
+se conhecer, então elas mesmas formam um trio de completos desconhecidos. Em
+ambos os casos, o problema é satisfeito.
+
+Uma curiosidade é que se em vez de 3 pessoas que se conhecem ou não, queremos
+saber a quantidade de pessoas necessárias para garantir que existam 4 pessoas
+que se conhecem todas entre si ou 4 pessoas que não conhecem nenhuma entre si, a
+resposta é 18. Se formos um passo além e quisermos garantir 5 pessoas que se
+conhecem ou não, precisamos trabalhar bastante, pois no momento em que
+este texto foi escrito, o melhor que se sabia é que precisamos de uma quantidade
+entre 43 e 46 pessoas.
+
+
+
+
+\section{Demonstrações e escrita matemática}
+
+Costuma-se pensar que a matemática se resume a cálculos, muitas vezes longos e tediosos, mas ela é muito mais do que fazer continhas. Trata-se de um trabalho profundamente criativo que também envolve a arte de escrever de forma precisa, clara e elegante. 
+
+Mas afinal, o que é uma demonstração (ou prova)? Quando nos perguntamos, por exemplo, se em um triângulo retângulo a soma dos quadrados dos catetos é de fato igual ao quadrado da hipotenusa, precisamos justificar por que isso é verdadeiro. Em matemática, algo é considerado "verdadeiro" somente se for verdadeiro sempre. O grande objetivo da matemática é justamente descobrir e divulgar essas verdades absolutas.
+
+Podemos pensar em uma demonstração como um meio de comunicar uma verdade
+matemática para aqueles que conseguem compreender essa linguagem. Essa linguagem
+deve ser precisa e sem ambiguidades. Uma boa demonstração não deve deixar
+dúvidas sobre a veracidade do resultado que está sendo apresentado. Mas
+certamente, assim como foi necessário aprender uma linguagem para nos
+comunicarmos no dia a dia, é fato que muitas provas requerem conhecimento
+prévio dessa linguagem formal para serem devidamente apreciadas. Para que isso
+aconteça é necessário muita prática e reflexão para nos permitir ``desbloquear''
+uma nova forma de pensar. 
+
+\subsection{O Teorema de Pitágoras}
+
+Voltamos agora a um resultado clássico, conhecido por todos, o Teorema de Pitágoras.
+
+\begin{thm}
+\label{thm:pitagoras}
+Dado um triângulo retângulo com catetos de comprimentos $a$ e $b$, e hipotenusa de comprimento $c$, vale que $a^2 + b^2 = c^2$.
+\end{thm}
+
+Na prática matemática, não basta ter uma ideia correta, precisamos de uma forma
+correta de nos convencer do resultado e, mais ainda, convencer qualquer um que
+entenda a linguagem matemática que for utilizada; a forma de escrever uma prova
+é fundamental. Considere a seguinte tentativa de prova, baseada em áreas:
+
+``Imagine um quadrado com lado de tamanho $a+b$. Dentro desse quadrado, imagine
+um segundo quadrado, de lado $c$, posicionado de modo a formar $4$
+triângulos retângulos com catetos de tamanho $a$ e $b$ entre os quadrados.
+Note que a área do quadrado maior é $(a+b)^2$, mas também pode ser vista como $2ab + c^2$, de modo que
+$(a+b)^2 = 2ab + c^2$. Portanto, $a^2 + b^2 = c^2$.''
+
+Apesar de a matemática por trás desse argumento estar essencialmente correta,
+existem muitos problemas no modo em que essas ideias foram comunicadas. Uma
+apresentação que fornece o argumento às pressas com descrições incompletas é
+considerada uma prova ruim. Ela possui ideias corretas, mas pode deixar o leitor
+confuso sobre a disposição geométrica das figuras mencionadas. Leia uma versão
+melhorada abaixo e reflita sobre as diferenças entre os argumentos. Perceba como
+o argumento abaixo é muito mais preciso e não dá margem para interpretações
+ambíguas. Incluímos uma figura na prova, para facilitar a visualização, mas é
+importante que a demonstração não dependa da figura, que serve somente para
+auxiliar o entendimento.
+
+\begin{proof}[Prova do Teorema~\ref{thm:pitagoras}]
+Considere inicialmente um quadrado $X$ com lado de comprimento $a+b$. Agora subdivida $X$ em
+quatro triângulos retângulos congruentes, cada um com catetos de comprimentos
+$a$ e $b$ e hipotenusa $c$, dispostos nos cantos do quadrado $X$. Para facilitar
+a visualização, perceba que esta construção delimita, em seu interior, um
+quadrado de lado $c$ (veja a Figura~\ref{fig:pitagorasProof}).
+
+\begin{figure}[h]
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Coordinates (a=2, b=4) -> L=6
+    \coordinate (A) at (0,6);
+    \coordinate (B) at (6,6);
+    \coordinate (C) at (6,0);
+    \coordinate (D) at (0,0);
+    
+    \coordinate (P1) at (2,6);
+    \coordinate (P2) at (6,4);
+    \coordinate (P3) at (4,0);
+    \coordinate (P4) at (0,2);
+    
+    % Draw the big square X
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+    
+    % Draw inner square Y
+    \draw[thick, fill=red!20] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+    
+    % Draw the 4 right triangles
+    \draw[thick, fill=blue!10] (A) -- (P1) -- (P4) -- cycle;
+    \draw[thick, fill=blue!10] (P1) -- (B) -- (P2) -- cycle;
+    \draw[thick, fill=blue!10] (P2) -- (C) -- (P3) -- cycle;
+    \draw[thick, fill=blue!10] (P4) -- (P3) -- (D) -- cycle;
+    
+    % Add right angle symbols
+    \draw (0, 5.7) -- (0.3, 5.7) -- (0.3, 6);
+    \draw (5.7, 6) -- (5.7, 5.7) -- (6, 5.7);
+    \draw (6, 0.3) -- (5.7, 0.3) -- (5.7, 0);
+    \draw (0.3, 0) -- (0.3, 0.3) -- (0, 0.3);
+    
+    % Labels constraints
+    \node at (1, 6.3) {$a$};
+    \node at (4, 6.3) {$b$};
+    \node at (6.3, 5) {$a$};
+    \node at (6.3, 2) {$b$};
+    \node at (5, -0.3) {$a$};
+    \node at (2, -0.3) {$b$};
+    \node at (-0.3, 1) {$a$};
+    \node at (-0.3, 4) {$b$};
+    
+    % Hypotenuses labels
+    \node at (0.7, 4.0) {$c$};
+    \node at (3.4, 5.6) {$c$};
+    \node at (5.2, 2.0) {$c$};
+    \node at (2.2, 0.6) {$c$};
+\end{tikzpicture}
+\end{center}
+\caption{O quadrado $X$ particionado em quatro triângulos de catetos $a$, $b$ e hipotenusa $c$, e um quadrado de lado $c$.}
+\label{fig:pitagorasProof}
+\end{figure}
+Note que a área total do quadrado $X$ pode ser expressa das seguintes maneiras: 
+\begin{enumerate}
+    \item Pelo quadrado do comprimento de seus lados: $(a+b)^2 = a^2 + 2ab + b^2$;
+    \item Pela soma das áreas das figuras que o compõem (os quatro triângulos e o quadrado interno): $4 \cdot \left( \frac{ab}{2} \right) + c^2 = 2ab + c^2$.
+\end{enumerate}
+Igualando as duas expressões para a mesma área, temos que
+$$
+a^2 + 2ab + b^2 = 2ab + c^2.
+$$
+Subtraindo $2ab$ de ambos os membros da igualdade, obtemos
+$$
+a^2 + b^2 = c^2,
+$$
+o que conclui nossa demonstração.
+\end{proof}
+
+Mais uma vez, contar algo de duas formas diferentes nos ajudou a resolver o
+problema. Agora que escrevemos nossa primeira prova completa, podemos observar
+alguns detalhes sobre a escrita: Após cada fórmula, mesmo que ela esteja em
+destaque, sempre utilizamos pontuação. Os caracteres matemáticos fazem parte do
+texto e seguem as regras de escrita. Toda figura que for usada deve ter uma
+legenda descritiva, para que faça sentido e o leitor saiba exatamente o que está
+olhando. Por fim, sempre utilizamos o símbolo ``$\qedsymbol$'' ao final da
+demonstração para indicar que finalizamos.
+
+
+\subsection{Infinitude dos números primos}
+
+Para finalizar nossa introdução à arte de demonstrar e tentar ser convincente ao
+mostrar a importância de termos cuidado com a escrita para comunicar um
+resultado matemático, vejamos o \emph{Teorema de Euclides}. Para entender esse
+resultado, basta que saibamos o conceito de
+divisibilidade~\index{divisibilidade} e números primos~\index{número
+primo}\index{primo}: dados números inteiros $a$ e $b$, dizemos que $a$ é
+\emph{divisível} por $b$ quando a divisão $a/b$ tem resto $0$; um \emph{número
+primo} é um número inteiro maior que $1$ e que é divisível somente por $1$ e por
+ele mesmo.
+
+\begin{thm}
+Existem infinitos números primos.
+\end{thm}
+\begin{proof}
+Seja $n$ um inteiro positivo qualquer e considere o conjunto $P=\{p_1, p_2,
+\dots, p_n\}$ que contém os $n$ primeiros números primos. Note primeiramente que
+basta mostrar que existe um número primo $q$ que não pertence ao conjunto $P$,
+uma vez que para qualquer inteiro $n$ que quisermos, conseguiremos um conjunto
+com mais que $n$ primos. No que segue, mostraremos que tal número primo $q$ existe.
+
+Seja $N = p_1 \cdot p_2 \dots p_n$ o produto de todos os números em $P$. Defina
+agora $q = N + 1$, que obviamente é um número inteiro maior que $N$. Existem apenas
+duas situações possíveis para $q$.
+
+Primeiramente, suponha que \textit{i)} $q$ é primo. Como $q > N$ e todos os
+números do nosso conjunto são menores ou iguais a $N$, o número $q$ é um inteiro
+que não pertence a $P$, como queríamos.
+
+Suponha agora que $q$ não é primo. Nesse caso, precisamos conseguir um outro
+número primo $p$ que não está em $P$. Mas note que, pelo Teorema Fundamental da
+Aritmética, existe um número primo $p$ que divide $q$. No que segue, mostraremos
+que tal número $p$ não está em $P$. 
+
+Como $p$ divide $q=N+1$, sabemos que $p$ não divide $N$, pois caso dividisse,
+teríamos que $p$ também dividiria a diferença $(N+1)-N = 1$, o que é
+impossível, pois nenhum número inteiro maior ou igual a $2$ pode dividir $1$. Portanto,
+como $p$ não divide $N = p_1 \cdot p_2 \dots p_n$, sabemos que $p$ não é
+nenhum elemento de $P = \{p_1, p_2, \dots, p_n\}$, como queríamos demonstrar.
+\end{proof}
+
+Note como a prova acima é construída com extremo cuidado e precisão. A
+estratégia central consiste em mostrar que qualquer lista finita de números
+primos está, necessariamente, incompleta. O ponto crucial é a construção do
+número $q = N+1$, em que $N$ é o produto de todos os primos no conjunto finito
+$P$. Ao analisar os dois únicos casos possíveis para $q$, a demonstração não
+deixa lacunas:
+\begin{enumerate}
+    \item Se $q$ for primo, ele é o próprio primo que queríamos encontrar que
+    não está em $P$ (pois sendo maior que $N$, $q$ é estritamente maior que
+    qualquer um dos elementos em $P$).
+    
+    \item Se $q$ não for primo, ele deve ter um divisor primo $p$. A prova então
+    utiliza propriedades fundamentais de divisibilidade para mostrar que esse
+    $p$ não pode pertencer à lista original $P$, pois nenhum primo em $P$ divide
+    $N+1$ sem deixar resto $1$.
+\end{enumerate}
+
+Essa exaustão coerente de possibilidades garante que, independentemente de como
+escolhemos nossa coleção inicial finita, sempre haverá um novo número primo.
+
+\subsection{Uma observação sobre polinômios}
+
+Na matemática, a intuição e a observação de padrões iniciais podem nos levar a
+conjecturas fascinantes. Considere o polinômio $P(x) = x^2 + x + 41$ e note que,
+ao testar alguns valores para $x$, os resultados obtidos nos levam a conjecturar
+que sempre obtemos números primos. Será que isso é sempre verdade?  Vamos
+observar os primeiros valores para ver se há chances de que isso seja verdade.
+\begin{itemize}
+    \item $P(0) = 0^2 + 0 + 41 = 41$;
+    \item $P(1) = 1^2 + 1 + 41 = 43$;
+    \item $P(2) = 2^2 + 2 + 41 = 47$; 
+    \item $P(3) = 3^2 + 3 + 41 = 53$; 
+    \item $P(4) = 4^2 + 4 + 41 = 61$. 
+\end{itemize}
+De fato, para os $5$ primeiros inteiros positivos, o polinômio é sempre um
+número primo. Mas nunca devemos aceitar um resultado geral como
+verdadeiro verificando somente uma quantidade pequena de possibilidades. Assim,
+note que a intuição é importante, mas sozinha ela pode nos levar a conclusões
+erradas. Essa sequência continua gerando primos até $P(39) = 39^2 + 39 + 41 =
+1601$. Contudo, a conjectura de que o polinômio gera apenas números primos falha
+quando testamos $x = 40$, pois temos que
+$$
+P(40) = 40^2 + 40 + 41 = 1681 = 41^2,
+$$
+de modo que não é primo, uma vez que tem divisores além de $1$ e dele mesmo (o
+número $41$). O mesmo ocorre para $x = 41$, onde $P(41) = 41^2 + 41 + 41$, que
+pode ser fatorado como $41(41 + 1 + 1)$, comprovando novamente que não é primo.
+Este exemplo ilustra a importância da prova formal completa em oposição à mera
+verificação de casos iniciais.
+
+
+
+
+%%%%%%%%%%
+\chapter{Lógica Proposicional}
+
+Uma \emph{proposição} é simplesmente uma afirmação que é \emph{verdadeira} ou \emph{falsa}, mas nunca as duas coisas ao mesmo tempo.
+Por exemplo, a seguir temos diversos exemplos de proposições.
+\begin{example}\label{example:proposicao}
+  Exemplos de proposições.
+  \begin{Quote}
+      $p:$ Uma hora tem 60 minutos.\\
+      $q:$ Tomate é uma fruta.\\
+      $r:$ Futebol é uma religião.\\
+      $s:$ Três é um número par.\\
+      $t:$ Se $x > 2$ é par, então $x$ pode ser expresso como a soma de dois
+      números primos.\\
+      $u:$ $5$ é um gato com rodas.
+  \end{Quote}
+\end{example}
+
+Dizemos que uma proposição tem o \emph{valor-verdade} $\tV$ se ela for
+verdadeira; do contrário, a proposição é falsa e dizemos que ela tem o
+valor-verdade $\tF$. Em geral, usamos letras minúsculas tais como $p$, $q$ e $r$
+para indicar proposições. 
+
+Note que, no \cref{example:proposicao}, as proposições $p$ e $q$ claramente têm
+valor-verdade $\tV$. Já as proposições $r$ e $s$ são claramente falsas, de modo
+que têm valor-verdade $\tF$. Perceba que, mesmo que não saibamos o
+valor-verdade de $t$, ela é uma proposição, pois é verdadeira ou falsa, mas não
+sabemos a resposta\footnote{esta é a famosa Conjectura de Goldbach e, no
+momento em que este livro foi escrito, continua sem que saibamos se é verdadeira
+ou falsa.}. Para não esquecermos de comentar, $u$ é uma proposição
+com valor-verdade falso.
+\begin{remark}
+  Vale notar que na escrita de textos matemáticos, é comum enunciar certos fatos
+  matemáticos que são verdadeiros como \emph{proposições}, embora nem toda
+  proposição precise ser verdadeira.
+\end{remark}
+
+Vejamos agora exemplos de sentenças que não são proposições, pois não é possível
+associar um valor-verdade a elas.
+\begin{example}
+  \label{example:notproposicao}
+  Exemplos de sentenças que não são proposições.
+  \begin{Quote} 
+      $p:$ Lembre-se de beber água.\\
+      $q:$ Qual é o seu nome?\\
+      $r:$ Você só estuda?\\
+      $s:$ Bom dia!\\
+      $t:$ Que gato lindo!
+    \end{Quote}
+    \end{example} 
+  A sentença $p$ do \cref{example:notproposicao} não faz nenhuma afirmação,
+  trata-se apenas de um lembrete. Aliás, aproveite para beber um pouco de água
+  agora! A sentença $q$ é apenas uma pergunta, não uma afirmação. Quanto à
+  sentença $r$, ainda que seja verdade que ``você só estuda'', ela também
+  é uma pergunta. Mesmo que o seu dia esteja sendo bom, a sentença $s$
+  não tem o propósito de fazer uma afirmação, mas sim um desejo. Certamente você
+  agora consegue perceber que as sentenças $s$ e $t$ também não são proposições.
+
+
+Dada uma proposição $p$, definiremos agora uma forma de nos referir a uma
+proposição que tem o valor-verdade diferente de $p$.
+\begin{definition}
+  A \emph{negação} de uma proposição $p$, denotada por $\neg p$, é a proposição
+  com valor-verdade $\tV$ quando $p$ tem o valor-verdade $\tF$ e vice-versa.
+
+  Podemos ler $\neg p$ como ``não $p$'' ou ``não é verdade que $p$''.
+\end{definition}
+Em geral, podemos reafirmar a proposição $\neg p$ simplesmente negando o verbo
+da oração que define $p$. A proposição obtida desta forma afirma a mesma coisa
+que a proposição definida acima. Vejamos alguns exemplos a seguir.
+
+
+\begin{example}
+Considere as seguintes proposições do \cref{example:proposicao}:
+ \begin{Quote}
+      $p:$ Uma hora tem 60 minutos.\\
+      $q:$ Tomate é uma fruta.
+  \end{Quote}
+  As negação de $p$ é dada por:
+  \begin{Quote}
+    \(\neg p:\) \textbf{Não é verdade que} uma hora tem 60 minutos.
+  \end{Quote}
+  Que também pode ser reescrita da seguinte forma.  
+  \begin{Quote}
+    \(\neg p:\) Uma hora \textbf{não} tem 60 minutos.
+  \end{Quote}
+  Da mesma forma, a negação da proposição $q$ é a seguinte:
+  \begin{Quote}
+    \(\neg q:\) \textbf{Não é verdade que} tomate é uma fruta.
+  \end{Quote}
+  Ou, de forma equivalente,
+  \begin{Quote}
+    \(\neg q:\) Tomate \textbf{não} é uma fruta.
+  \end{Quote}
+\end{example}
+
+\section{Proposições compostas}
+\label{sec:prop-comp}
+
+Dadas duas proposições $p$ e $q$, podemos construir uma terceira proposição com
+base nas proposições $p$ e $q$ de diversas formas possíveis e dizemos que a
+proposição resultante é uma \emph{composição} de $p$ e $q$. Os \emph{conectivos
+binários} (que combinam duas proposições) que discutiremos aqui são aqueles mais
+comuns e, a partir deles, conseguimos gerar proposições tão complexas quanto
+precisemos. Esses conectivos são: $\land$ (conjunção, o famoso "e"), $\lor$
+(disjunção, o famoso "ou"), $\to$ (condicional, o não tão famoso "se ..., então
+...") e $\leftrightarrow$ (condicional dupla, que é o "condicional para dois
+lados").
+
+%\begin{remark}
+%  A negação $\neg$ também é considerada um conectivo, mas ela não é um conectivo binário, pois ela não atua como uma composição de duas proposições.
+%\end{remark}
+
+\subsection{Conjunção e disjunção}
+
+Iniciaremos nosso estudo dos conectivos binários pelas operações de conjunção e
+disjunção. Esses conectivos permitem combinar duas proposições simples de forma
+direta, refletindo construções que utilizamos diariamente em nossa linguagem
+natural por meio das palavras ``e'' e ``ou''. A seguir, definiremos formalmente
+como esses conectivos operam sobre os valores-verdade das proposições envolvidas.
+
+\begin{definition}
+\index{conjunção}\index{e}
+  Dadas duas proposições $p$ e $q$, a \emph{conjunção} de $p$ e $q$, denotada
+  por $p \land q$, é a proposição que corresponde à afirmação
+  \begin{Quote}
+    é verdade que $p$ \textbf{e} é verdade que $q$,
+  \end{Quote}
+  que tem valor-verdade $\tV$ quando ambos $p$ e $q$ são verdadeiros e, caso
+  contrário, tem valor-verdade.
+\end{definition}
+
+Podemos resumir as possibilidades de valor-verdade para um conjunto de
+proposições em uma tabela, como na~\cref{tab:peq}. Tabelas desse tipo são
+chamadas de \emph{tabela verdade} e seu propósito é listar todas as
+possibilidades de valores-verdade para um proposições $p$, $q$ etc,
+e um conjunto de proposições compostas dessas.
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{|c|c|c|}
+    \hline
+    \rowcolor{violet!20!white}
+    \textbf{$p$} & \textbf{$q$} & \textbf{$p \land q$} \\
+    \hline
+    $\tV$ & $\tV$ & $\tV$ \\
+    $\tV$ & $\tF$ & $\tF$ \\
+    $\tF$ & $\tV$ & $\tF$ \\
+    $\tF$ & $\tF$ & $\tF$ \\
+    \hline
+  \end{tabular}  
+  \caption{Tabela verdade de $p \land q$.}
+  \label{tab:peq}
+\end{table}
+
+Em linguagem portuguesa, em geral escrevemos a proposição $p \land q$ simplesmente juntando as orações que definem $p$ e $q$ e as conectando com a conjunção \emph{e}.
+
+\begin{example}\label{exemplo:peq}
+  Considere as seguintes proposições.
+  % 
+  \begin{Quote}
+    $p:$ Estudei bem ao longo do semestre.\\
+    $q:$ Fui aprovado na disciplina.
+  \end{Quote}
+  % 
+  A conjunção de $p$ e $q$ corresponde à seguinte afirmação:
+  % 
+  \begin{Quote}
+    \(p \land q:\) \textbf{É verdade que} estudei bem ao longo do semestre\\
+    \phantom{\(p \land q:\)} \textbf{e é verdade que} fui aprovado na
+    disciplina.
+  \end{Quote}
+  % 
+  Podemos também expressar essa proposição da forma mais natural a seguir.
+  % 
+  \begin{Quote}
+    \(p \land q:\) Estudei para a prova  \textbf{e} fui aprovado na disciplina.
+  \end{Quote}
+\end{example}
+
+%Em línguagem Portuguesa, a conjunção \emph{mas} também tem a mesma função que a
+%conjunção \emph{e}. Entretanto, usamos a primeira, em geral, para expressar
+%ideias adversativas e a segunda para expressar ideias aditivas. Por exemplo, do
+%ponto de vista lógico, a seguinte afirmação é equivalente à proposição $p\land
+%q$ descrita no Exemplo~\ref{exemplo:peq}: 
+%
+%\begin{Quote}
+%    $p\land q:$ Estudei para a prova, \textbf{mas} fui aprovado na disciplina.
+%\end{Quote}
+%
+%Você provavelmente deve achar a frase acima estranha. De fato, o uso da
+%conjunção \emph{mas} sugere que a segunda oração, a qual corresponde à
+%proposição $q$, expressa algo que contrasta com a primeira proposição. Mas este
+%não é o caso na frase acima. A proposição $q$ do exemplo em questão não
+%contrasta com a proposição $p$. Contudo, a frase não está errada; podemos, de
+%fato, escrever desta forma para expressar $p\land q$. Mas isso apenas tornaria a
+%frase confusa. Portanto, reservamos o uso do \emph{mas} para a conjunção de
+%proposições antagonistas.
+
+
+\begin{definition}
+\index{disjunção}\index{ou}
+  Dadas duas proposições $p$ e $q$, a \emph{disjunção} de $p$ e $q$, denotada por $p \lor q$, é a proposição que corresponde à seguinte afirmação:
+  \begin{Quote}
+    $p\lor q:$ É verdade que $p$ \textbf{ou} que $q$.
+  \end{Quote}
+  O valor-verdade de $p\lor q$ é $\tF$ quando ambos $p$ e $q$ são falsos; caso
+  pelo menos uma dentre $p$ e $q$ seja verdadeira, $p \lor q$ tem valor-verdade $\tV$ (veja \cref{tab:pouq}).
+\end{definition}
+
+\begin{table}[ht]
+  \centering
+  \setlength{\tabcolsep}{10pt}
+  \begin{tabular}{|c|c|c|}
+    \hline
+    \rowcolor{violet!20!white}
+    \textbf{$p$} & \textbf{$q$} & \textbf{$p \lor q$} \\
+    \hline
+    $\tV$ & $\tV$ & $\tV$ \\
+    $\tV$ & $\tF$ & $\tV$ \\
+    $\tF$ & $\tV$ & $\tV$ \\
+    $\tF$ & $\tF$ & $\tF$ \\
+    \hline
+  \end{tabular}  
+  \caption{Tabela verdade de $p \lor q$.}
+  \label{tab:pouq}
+\end{table}
+
+É comum alunos se confundirem com os símbolos $\lor$ e $\land$. De fato, à
+primeira vista a escolha destes símbolos parece um pouco arbitrária, mas eles
+são baseados nos dois símbolos $\cup$ e $\cap$ que representam a união e a
+interseção de dois conjuntos, respectivamente. Veremos mais à frente, quando
+tratarmos de conjuntos, como se dá essa conexão entre os conectivos lógicos e as
+operações entre conjuntos.
+
+Em geral, em língua portuguesa, escrevemos a proposição $p \lor q$
+simplesmente juntando as duas orações que definem $p$ e $q$ e as conectando
+com a conjunção \emph{ou}.
+
+\begin{example}\label{example:pouq}
+  Considere as seguintes proposições.
+  \begin{Quote}
+    \(p:\) Matemática é uma ciência exata.\\
+    \(q:\) Pessoas têm asas.\\
+  \end{Quote}
+  A disjunção de $p$ e $q$ corresponde à afirmação
+  \begin{Quote}
+    \(p \lor q:\) \textbf{É verdade que} Matemática é uma ciência exata\\
+    \phantom{\(p \lor q:\)} \textbf{ou que} pessoas têm asas.
+  \end{Quote}
+  Ou, simplificando, podemos também escrever da seguinte forma:
+  \begin{Quote}
+    \(p \lor q:\) Matemática é uma ciência exata \textbf{ou} pessoas têm asas.
+  \end{Quote}
+\end{example}
+Note que no~\cref{example:pouq}, mesmo que $q$ seja uma proposição falsa, $p\lor
+q$ é uma proposição verdadeira, uma vez que $p$ tem valor-verdade $\tV$. Por
+outro lado,  se temos uma proposição \(r:\) 2 é ímpar, então $q \lor r$ é uma
+proposição falsa, uma vez que tanto $q$ quanto $r$ são proposições falsas.
+
+Vale ressaltar que o \emph{ou} em lógica expressa a possibilidade de que pelo
+menos uma das proposições seja verdadeira, o que também inclui o caso em que
+ambas as proposições são verdadeiras. Por isso, também dizemos que $\lor$ é uma
+\emph{disjunção inclusiva}. Na língua portuguesa, entretanto, muitas das vezes
+queremos que um \emph{ou} expresse a possibilidade em que apenas uma das
+proposições seja verdadeira. Por exemplo, imagine que você está em um
+restaurante e o garçom quer saber sua preferência de acompanhamento:
+%
+\begin{Quote}
+  --- O prato de hoje é filé de frango grelhado.
+  Como acompanhamento, você prefere purê de batatas ou salada?
+\end{Quote}
+%
+Nesse contexto, o \emph{ou} indica que as opções de acompanhamento apresentadas
+são mutuamente exclusivas, isto é, apenas uma delas deve ser escolhida. Do ponto
+de vista lógico, não estaria errado responder que você prefere os dois tipos de
+acompanhamento ao mesmo tempo. Contudo, como já convivemos em sociedade há algum
+tempo, sabemos que a intenção do garçom era apresentar as duas únicas opções de
+acompanhamento e ele espera que apenas uma dentre as duas opções seja escolhida.
+Mas, de fato, estaria logicamente coerente você responder ao garçom da seguinte
+forma:
+%
+\begin{Quote}
+  --- Isso, prefiro purê de batatas ou salada.
+\end{Quote}
+%
+Ao responder desta forma, você estaria indicando que a afirmação ``você prefere
+purê de batata ou salada'' está correta, pois você de fato prefere ter uma
+destas duas opções como acompanhamento. Assim, você está indicando que ficaria
+feliz recebendo somente purê de batatas, somente salada ou os dois tipos de
+acompanhamento. 
+
+Outro exemplo que podemos explorar é o seguinte. Imagine que você pediu
+instruções a um matemático de como chegar na Biblioteca Central da universidade
+que você estuda. Você então pergunta:
+%
+\begin{Quote}
+  --- Quando eu chegar na rotatória, eu devo seguir na primeira ou na segunda
+  saída?
+\end{Quote}
+%
+O matemático então responde:
+%
+\begin{Quote}
+  --- Sim, você deve seguir em uma das duas primeiras saídas.
+\end{Quote}
+%
+Obviamente, ao fazer a pergunta você utilizou o \emph{ou} de forma exclusiva, e
+portanto, você esperaria que o matemático indicasse qual dentre as duas
+possibilidades apresentadas está correta. Mas matemáticos, em geral, assumem que
+o \emph{ou} é inclusivo. Para indicar um \emph{ou} exclusivo, eles em geral
+diriam a frase de uma forma um pouco diferente.
+
+Em geral, em língua portuguesa, o artifício que utilizamos para tentar reforçar
+que estamos utilizando um \emph{ou} exclusivo é escrevermos a proposição $p
+\oplus q$ de uma das seguintes formas possíveis:
+\begin{Quote}
+  ``Ou $p$ ou $q$.''\\
+  ``Ou $p$ ou $q$, mas não ambos.''
+\end{Quote}
+
+\begin{definition}
+\index{disjunção exclusiva}\index{ou exclusivo}
+  Dadas duas proposições $p$ e $q$, a \emph{disjunção exclusiva} de $p$ e $q$, a qual denotamos por $p \oplus q$, é a proposição que corresponde à seguinte afirmação:
+  \begin{Quote} 
+    $p\oplus q$: É verdade que \textbf{ou} $p$ \textbf{ou} $q$, mas não ambos.
+  \end{Quote}
+  O valor-verdade de $p \oplus q$ é $\tV$ quando $p$ e $q$ possuem valores-verdade distintos; caso contrário, é $\tF$ (veja \cref{tab:pxorq}).
+\end{definition}
+
+\begin{table}[ht]
+  \centering
+  \setlength{\tabcolsep}{10pt}
+  \begin{tabular}{|c|c|c|}
+    \hline
+    \rowcolor{violet!20!white}
+    \textbf{$p$} & \textbf{$q$} & \textbf{$p \oplus q$} \\
+    \hline
+    $\tV$ & $\tV$ & $\tF$ \\
+    $\tV$ & $\tF$ & $\tV$ \\
+    $\tF$ & $\tV$ & $\tV$ \\
+    $\tF$ & $\tF$ & $\tF$ \\
+    \hline
+  \end{tabular}  
+  \caption{Tabela verdade de $p \oplus q$ (ou exclusivo).}
+  \label{tab:pxorq}
+\end{table}
+
+Em geral, em língua portuguesa, o artifício que utilizamos para tentar reforçar
+que estamos utilizando um \emph{ou} exclusivo é escrevermos a proposição $p
+\oplus q$ de uma das seguintes formas possíveis:
+\begin{Quote}
+  ``Ou $p$ ou $q$.''\\
+  ``Ou $p$ ou $q$, mas não ambos.''
+\end{Quote}
+
+\begin{example}
+  Considere as proposições $s$ e $t$ a seguir:
+  \begin{Quote}
+    \(s:\) A lista de exercícios 1 deve ser entregue hoje\\ 
+    \(t:\) A lista de exercícios 2 deve ser entregue hoje.
+  \end{Quote}
+  A disjunção exclusiva de $s$ e $t$ corresponde à afirmação
+  \begin{Quote}
+    \(s \oplus t:\) \textbf{ou} a lista de exercícios 1 deve ser entregue hoje\\
+    \phantom{\(s \oplus t:\)} \textbf{ou} a lista de exercícios 2 deve ser entregue hoje, mas não ambos.
+  \end{Quote}
+Note que se for constatado que a lista de exercícios 1 deve ser entregue hoje,
+ao afirmarmos que $s\oplus t$ é uma proposição verdadeira, impedimos que a
+lista de exercícios 2 deva ser entregue hoje.
+\end{example}
+
+
+
+
+
+
+
+
+\subsection{Operadores condicionais}
+
+Nesta seção trataremos de operadores fundamentais. O primeiro deles é o operador
+condicional, que nos permite formar proposições da forma ``se $p$, então~$q$''.
+
+\begin{definition}
+\index{condicional}\index{hipótese}\index{tese}\index{premissa}\index{consequência}
+  Dadas duas proposições $p$ e $q$, a \emph{condicional} de $p$ e $q$, denotada
+  por $p \to q$, é a proposição que corresponde à seguinte afirmação:
+  \begin{Quote}
+    $p\to q:$ \textbf{Se} $p$ é verdade, \textbf{então} $q$ é verdade.
+  \end{Quote}
+  A proposição $p$ é chamada de \emph{hipótese} (ou \emph{premissa}) e $q$ é a \emph{tese} (ou \emph{consequência}).
+  O valor-verdade de $p \to q$ é $\tF$ quando $p$ é verdadeiro e $q$ é falso; caso contrário, é $\tV$ (veja \cref{tab:sepq}).
+\end{definition}
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{|c|c|c|}
+    \hline
+    \rowcolor{violet!20!white}
+    \textbf{$p$} & \textbf{$q$} & \textbf{$p \to q$ }\\
+    \hline
+    $\tV$ & $\tV$ & $\tV$ \\
+    $\tV$ & $\tF$ & $\tF$ \\
+    $\tF$ & $\tV$ & $\tV$ \\
+    $\tF$ & $\tF$ & $\tV$ \\
+    \hline
+  \end{tabular}
+  \caption{Tabela verdade de $p \to q$.}
+  \label{tab:sepq}
+\end{table}
+
+Vamos analisar o seguinte exemplo com bastante atenção, pois à primeira vista, o
+condicional de $p$ e $q$ pode soar um pouco estranho quando $p$ é falso.
+
+\begin{example}\label{exemplo:ptoq}
+  Considere as seguintes proposições.
+  \begin{Quote}
+    \(p:\) Gatos são peixes.\\
+    \(q:\) 10 é divisível por 2.\\
+    \(r:\) 10 é par.
+  \end{Quote}
+  A proposição condicional de $p$ e $q$ corresponde à afirmação
+  \begin{Quote}
+    \(p \to q:\) \textbf{Se} gatos são peixes,\\
+      \phantom{\(p \to q:\)} \textbf{então} 10 é divisível por 2.
+  \end{Quote}
+   A proposição condicional de $q$ e $r$ corresponde à afirmação
+  \begin{Quote}
+    \(q \to r:\) \textbf{Se} 10 é divisível por $2$,\\
+      \phantom{\(q \to r:\)} \textbf{então} 10 é par.
+  \end{Quote}
+   A proposição condicional de $r$ e $p$ corresponde à afirmação
+  \begin{Quote}
+    \(r \to p:\) \textbf{Se} 10 é par,\\
+      \phantom{\(r \to p:\)} \textbf{então} gatos são peixes.
+  \end{Quote}
+\end{example}
+
+Das três condicionais descritas no~\cref{exemplo:ptoq}, diferentemente do que
+talvez você possa pensar, somente a condicional $r\to p$ é falsa. Que $r \to p$
+é falsa, é bem claro. Afinal de contas, sabemos que 10 é par, e como $r \to p$
+corresponde à ``Se 10 é par, então gatos são peixes'', $r \to p$ seria
+verdadeira somente se gatos fossem peixes. Por outro lado, entendemos que a
+condicional "Se 10 é divisível por 2, então 10 é par" é verdadeira, pois 10 ser
+divisível por 2 de fato implica que 10 é par. Mas algo que pode incomodar em um
+primeiro momento é a proposição $p\to q$ "se gatos são peixes, então 10 é
+divisível por 2". Essa é uma proposição verdadeira, pois a hipótese é falsa e a
+tese é verdadeira e se pensarmos com calma, de fato faz sentido que assim seja,
+uma vez que a falsidade da hipótese não nos diz nada sobre a veracidade da tese.
+
+O seguinte exemplo pode ajudar a aceitar melhor a definição de condicional.
+Imagine que você diz a seguinte proposição: "Se eu ganhar na loteria, então eu
+darei R\$ 1.000,00 para cada aluno da turma". Pela definição de condicional,
+essa expressão é verdadeira nas seguintes situações:
+\begin{itemize}
+  \item Você ganha na loteria e dá R\$ 1.000,00 para cada aluno da turma.
+  \item Você não ganha na loteria e dá R\$ 1.000,00 para cada aluno da turma.
+  \item Você não ganha na loteria e não dá R\$ 1.000,00 para cada aluno da turma.
+\end{itemize}
+O ponto é que você prometeu que caso ganhasse na loteria, você daria os mil
+reais, e esse seria o comportamento que a turma esperaria de você. Porém, caso
+você não ganhe na loteria, bem, você não está descumprindo sua promessa.
+
+É comum expressar uma proposição condicional $p\to q$ de diversas formas
+distintas. A seguinte lista contém apenas algumas das possíveis expressões que
+você poderá encontrar em muitos dos textos matemáticos.
+\begin{Quote}
+  \begin{minipage}[t]{0.48\textwidth}
+    ``Se $p$, então $q$.''\\
+    ``$p$ implica $q$.''\\
+    ``Sempre que $p$, $q$.''\\
+    ``$p$ é suficiente para $q$.''\\
+    ``Uma condição necessária para $p$ é $q$.''\\
+  \end{minipage}%
+  \begin{minipage}[t]{0.48\textwidth}
+    ``$q$, se $p$.''\\
+    ``$q$ segue de $p$.''\\
+    ``$q$ sempre que $p$.''\\
+    ``$q$ é necessário para $p$.''\\
+    ``uma condição suficiente para $q$ é $p$.''\\
+  \end{minipage}
+\end{Quote}
+
+
+A \emph{recíproca} de uma proposição condicional $p \to q$ é a proposição $q \to
+p$ obtida trocando-se a hipótese pela tese. Em geral, a veracidade de $p\to q$
+não garante a veracidade de $q \to p$, como podemos ver no exemplo seguinte.
+
+\begin{example}
+  Considere a seguinte proposição condicional (verdadeira):
+  % 
+  \begin{Quote}
+    $p\to q$: Se um polígono é um quadrado, então ele é um retângulo.
+  \end{Quote}
+  % 
+  A recíproca da proposição condicional acima é a seguinte:
+  % 
+  \begin{Quote}
+    $q\to p:$ Se um polígono é um retângulo, então ele é um quadrado.
+  \end{Quote}
+  % 
+  Esta proposição é falsa, uma vez que nem todo retângulo é um quadrado.
+  Isso exemplifica que podemos ter proposições condicionais verdadeiras cuja recíproca seja falsa.
+\end{example}
+
+Podemos entender a proposição $p \to q$ como uma afirmação de que $p$ é uma condição \emph{mais forte} que $q$.
+O sentido de \emph{força} aqui é que, se a condicional for verdadeira, a veracidade de $p$ garante a veracidade de $q$.
+É importante notar que essa relação de força não é, necessariamente, mútua.
+A veracidade de $p \to q$ não implica na veracidade de $q \to p$.
+
+Apesar de nem sempre ser verdade que $p\to q$ implica a veracidade de $q\to p$,
+existem situações em que ambas as condicionais são verdadeiras. Para representar isso, definimos o próximo conectivo lógico.
+
+\begin{definition}
+\index{condicional dupla}\index{condicional para dois lados}
+  Dadas duas proposições $p$ e $q$, a \emph{condicional dupla} de $p$ e $q$, a qual denotamos por $p \leftrightarrow q$, é a proposição que corresponde à seguinte afirmação:
+  \begin{Quote}
+    $p\leftrightarrow q:$ É verdade que $p$ \textbf{se, e somente se}, é verdade que $q$.
+  \end{Quote}
+  O valor-verdade de $p \leftrightarrow q$ é $\tV$ quando $p$ e $q$ possuem o mesmo valor-verdade; caso contrário, é $\tF$ (veja \cref{tab:ssepq}).
+\end{definition}
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{|c|c|c|}
+    \hline
+    \rowcolor{violet!20!white}
+    \textbf{$p$ }& \textbf{$q$} & \textbf{$p \leftrightarrow q$} \\
+    \hline
+    $\tV$ & $\tV$ & $\tV$ \\
+    $\tV$ & $\tF$ & $\tF$ \\
+    $\tF$ & $\tV$ & $\tF$ \\
+    $\tF$ & $\tF$ & $\tV$ \\
+    \hline
+  \end{tabular}
+  \caption{Tabela verdade de $p \leftrightarrow q$.}
+  \label{tab:ssepq}
+\end{table}
+
+Assim como a condicional, a proposição condicional dupla $p \leftrightarrow q$
+também pode ser expressa de diversas formas. A seguinte lista contém algumas das
+expressões mais comuns.
+
+\begin{Quote}
+    ``$p$ se, e somente se, $q$.''\\
+    ``$p$ se, e só se, $q$.''\\
+    ``$p$ é equivalente a $q$.''\\
+    ``Se $p$ então $q$, e reciprocamente.''\\
+    ``$p$ é condição necessária e suficiente para $q$.''\\
+\end{Quote}
+
+\begin{example}\label{example:reciproca}
+   Considere as seguintes proposições.
+  \begin{Quote}
+    \(p:\) $x$ é par.
+    \(q:\) $x$ é divisível por 2.
+  \end{Quote}
+  A proposição condicional dupla de $p$ e $q$ corresponde à afirmação:  
+  \begin{Quote}
+    \(p \leftrightarrow q:\) $x$ é par \textbf{se, e somente se,}\\
+    \phantom{\(p \leftrightarrow q:\)} $x$ é divisível por 2.
+  \end{Quote}
+  Podemos também escrever a proposição resultante da seguinte forma:
+  \begin{Quote}
+    \(p \leftrightarrow q:\) $x$ é par \textbf{é equivalente a}\\
+    \phantom{\(p \leftrightarrow q:\)} $x$ é divisível por 2.
+  \end{Quote}
+\end{example}
+
+Note que ao afirmarmos que $p\leftrightarrow q$ é uma proposição verdadeira,
+criamos uma ligação muito mais forte do que na condicional. Agora, as duas
+proposições são inseparáveis: elas devem ter sempre o mesmo valor-verdade.
+Portanto, se $x$ não é par ($p$ é Falso), obrigatoriamente $x$ não pode ser
+divisível por 2 ($q$ também deve ser Falso). Da mesma forma, caso seja verdade
+que $x$ é par, devemos ter que ele é divisível por 2. Qualquer
+combinação em que uma proposição seja verdadeira e a outra falsa tornaria a
+proposição $p \leftrightarrow q$ falsa.
+
+
+É possível definir alguns outros conectivos lógicos (tais como \emph{NAND} ou
+\emph{NOR}), bem como outras operações mais complexas, mas com o que
+apresentamos você deve conseguir obter outras proposições úteis, de modo que o
+que foi discutido até agora é suficiente para os nossos propósitos. Dadas
+proposições $p$ e $q$, reunimos na~\cref{tab:resumo_logico} os valores-verdade
+dos conectivos que apresentamos até aqui, além dos possíveis valores de
+$\neg p$ e $\neg q$. 
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+    \hline
+    \rowcolor{violet!20!white}
+    \textbf{$p$} & \textbf{$q$} & \textbf{$\neg p$} & \textbf{$\neg q$} & \textbf{$p \land q$} & \textbf{$p \lor q$} & \textbf{$p \oplus q$} & \textbf{$p \to q$} & \textbf{$p \leftrightarrow q$} \\
+    \hline
+    $\tV$ & $\tV$ & $\tF$ & $\tF$ & $\tV$ & $\tV$ & $\tF$ & $\tV$ & $\tV$ \\
+    $\tV$ & $\tF$ & $\tF$ & $\tV$ & $\tF$ & $\tV$ & $\tV$ & $\tF$ & $\tF$ \\
+    $\tF$ & $\tV$ & $\tV$ & $\tF$ &$\tF$ & $\tV$ & $\tV$ & $\tV$ & $\tF$ \\
+    $\tF$ & $\tF$ & $\tV$ & $\tV$ &$\tF$ & $\tF$ & $\tF$ & $\tV$ & $\tV$ \\
+    \hline
+  \end{tabular}
+  \caption{Tabela-verdade resumo dos conectivos lógicos.}
+  \label{tab:resumo_logico}
+\end{table}
+
+
+
+
+
+
+\section{Equivalência lógica}
+\label{sec:equiv-prop}
+
+Agora que já sabemos como compor proposições, podemos formar proposições
+complexas envolvendo vários conectivos lógicos e proposições. Por exemplo,
+suponha que $p_1$, $p_2$ e $p_3$ são proposições e considere a proposição
+%
+\begin{Quote}
+  $q: (\neg (p_1 \to p_2)) \land (\neg p_2 \lor p_3)$.
+\end{Quote}
+%
+Note que usamos os parênteses para indicar a ordem em que os conectivos devem
+ser considerados, evitando assim ambiguidades. No caso, os parênteses indicam
+que a fim de determinarmos o valor-verdade da proposição $q$, precisamos antes
+determinar o valor-verdade da conjunção entre as seguintes duas proposições:
+%
+\begin{Quote}
+  $r: \neg (p_1 \to p_2)$,\\
+  $s: \neg p_2 \lor p_3$,\\
+\end{Quote}
+%
+de modo que $q: r \land s$. Quanto à proposição $s$, note que a princípio,
+poderíamos interpretar que o conectivo $\neg$ está negando a proposição $p_2
+\lor p_3$. Mas se este fosse o caso, escreveríamos $\neg (p_2 \lor p_3)$ no
+lugar de $\neg p_2 \lor p_3$. 
+
+Dados os valores-verdade para $p_1$, $p_2$ e $p_3$, para determinar o
+valor-verdade de $q$, podemos primeiramente determinar o valor-verdade de $p_1
+\to p_2$, e então conseguimos determinar o valor-verdade de $r$. Seguimos
+determinando $\neg p_2$, que nos permite determinar $s$. Por fim, determinamos o
+valor-verdade de $q: r \land s$. Abaixo temos a tabela-verdade contendo todas
+essas proposições, que considera todas as possibilidades de valor-verdade para
+$p_1$, $p_2$ e $p_3$.
+
+ \begin{table}[h!]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+      \hline
+      \rowcolor{violet!20!white}
+      \textbf{$p_1$} & \textbf{$p_2$} & \textbf{$p_3$} &  \textbf{$\neg p_2$}
+      &\textbf{$p_1 \to p_2$} & \textbf{$\neg (p_1 \to p_2)$}  & \textbf{$\neg p_2 \lor p_3$} & \textbf{$q$} \\
+      \hline
+      $\tV$ & $\tV$ & $\tV$ & $\tF$ & $\tV$ & $\tF$ & $\tV$ & $\tF$ \\
+      $\tV$ & $\tV$ & $\tF$ & $\tF$ & $\tV$ & $\tF$ & $\tF$ & $\tF$ \\
+      $\tV$ & $\tF$ & $\tV$ & $\tV$ & $\tF$ & $\tV$ & $\tV$ & $\tV$ \\
+      $\tV$ & $\tF$ & $\tF$ & $\tV$ & $\tF$ & $\tV$ & $\tV$ & $\tV$ \\
+      $\tF$ & $\tV$ & $\tV$ & $\tF$ & $\tV$ & $\tF$ & $\tV$ & $\tF$ \\
+      $\tF$ & $\tV$ & $\tF$ & $\tF$ & $\tV$ & $\tF$ & $\tF$ & $\tF$ \\
+      $\tF$ & $\tF$ & $\tV$ & $\tV$ & $\tV$ & $\tF$ & $\tV$ & $\tF$ \\
+      $\tF$ & $\tF$ & $\tF$ & $\tV$ & $\tV$ & $\tF$ & $\tV$ & $\tF$ \\
+      \hline
+    \end{tabular}
+    \caption{Tabela-verdade em que $q: (\neg (p_1 \to p_2)) \land (\neg p_2 \lor p_3)$.}
+    \label{tab:equiv_condicional}
+  \end{table}
+
+Mais geralmente, se uma proposição $q$ é dada como composições de proposições $p_1,\ldots,p_n$ por meio de conectivos lógicos, então dizemos que $q$ é uma \emph{expressão lógica} e que $p_1,\ldots,p_n$ são as suas \emph{variáveis proposicionais}.
+
+\begin{definition}
+\index{tautologia}\index{contradição}
+  Uma \emph{tautologia} é uma expressão lógica cujo valor-verdade é sempre $\tV$, seja qual for o valor-verdade das variáveis proposicionais.
+  Uma \emph{contradição} é uma expressão lógica cuja negação é uma tautologia, ou seja, cujo valor-verdade é sempre $\tF$.
+\end{definition}
+
+Qualquer expressão da forma $p \lor \neg p$ é uma tautologia e qualquer
+expressão da forma $p \land \neg p$ é uma contradição. Por exemplo, o famoso
+dilema de Hamlet sobre a vida e a morte é, em sua essência, uma tautologia.
+%
+\begin{Quote}
+ --- Ser ou não ser, eis a questão.
+\end{Quote}
+% 
+Já a expressão $\text{ser} \land \neg \text{não ser}$ é uma contradição,
+fundamentada no princípio de que é impossível que algo, ao mesmo tempo,
+\emph{seja e não seja}.
+
+\begin{definition}
+\index{equivalência lógica}
+  Duas expressões lógicas $p$ e $q$ são ditas \emph{logicamente
+equivalentes} se $p \leftrightarrow q$ for uma tautologia. Denotamos $p \equiv
+q$ para indicar que $p$ e $q$ são logicamente equivalentes.
+\end{definition}
+
+Podemos verificar que duas proposições $p$ e $q$ são logicamente equivalentes
+analisando a tabela-verdade das proposições e das variáveis proposicionais que
+as definem. Se as colunas correspondentes a $p$ e a $q$ são iguais, então é
+porque elas são equivalentes. Note que as expressões $p\to q$ e $\neg p \lor q$
+são logicamente equivalentes. Podemos verificar esta equivalência construindo
+uma tabela-verdade e comparando os resultados de cada expressão para todas as
+combinações de valores-verdade das variáveis proposicionais $p$ e $q$. Como as
+colunas finais para $p \to q$ e $\neg p \lor q$ na \cref{tab:equiv_condicional_p_negp_q}
+são idênticas, as duas proposições são logicamente equivalentes.
+  % 
+  \begin{table}[h!]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+      \hline
+      \rowcolor{violet!20!white}
+      \textbf{$p$} & \textbf{$q$} & \textbf{$\neg p$} & \textbf{$p \to q$} & \textbf{$\neg p \lor q$} \\
+      \hline
+      $\tV$ & $\tV$ & $\tF$ & $\tV$ & $\tV$ \\
+      $\tV$ & $\tF$ & $\tF$ & $\tF$ & $\tF$ \\
+      $\tF$ & $\tV$ & $\tV$ & $\tV$ & $\tV$ \\
+      $\tF$ & $\tF$ & $\tV$ & $\tV$ & $\tV$ \\
+      \hline
+    \end{tabular}
+    \caption{Tabela-verdade comparando $p\to q$ e $\neg p \lor q$.}
+    \label{tab:equiv_condicional_p_negp_q}
+  \end{table}
+
+  Outro exemplo de expressões logicamente equivalentes são $p \to q$ e $\neg q
+  \to \neg p$. Dada sua importância e relevância, vamos destacar a definição
+  dessa última proposição.
+  \begin{definition}
+    \label{def:contrapositiva}
+  \index{contrapositiva}
+    Dadas proposições $p$ e $q$, dizemos que a expressão $\neg q \to \neg p$ é a
+    \emph{contrapositiva} da proposição $p\to q$.
+  \end{definition}
+  Por exemplo, considere a proposição a seguir, em que $p$ é a proposição "está
+  chovendo" e $q$ é a proposição "a rua está molhada":
+    % 
+    \begin{Quote}
+      $p\to q$: Se está chovendo, então a rua está molhada.
+  \end{Quote}
+  % 
+  Sua contrapositiva corresponde à seguinte proposição:
+  % 
+  \begin{Quote}
+    $\neg q \to \neg p:$ Se a rua \textbf{não} está molhada, então \textbf{não} está chovendo.
+  \end{Quote}
+Tire um tempo para refletir que de fato as duas proposições são equivalentes,
+pensando em seu sentido, sem precisar olhar linha a linha da tabela-verdade
+abaixo.
+
+\begin{table}[h!]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    \rowcolor{violet!20!white}
+    \textbf{$p$} & \textbf{$q$} & \textbf{$\neg p$}  & \textbf{$\neg q$} & \textbf{$p \to q$} & \textbf{$\neg q \to \neg p$} \\
+    \hline
+    $\tV$ & $\tV$ & $\tF$ & $\tF$ & $\tV$ & $\tV$ \\
+    $\tV$ & $\tF$ & $\tF$ & $\tV$ & $\tF$ & $\tF$ \\
+    $\tF$ & $\tV$ & $\tV$ & $\tF$ & $\tV$ & $\tV$ \\
+    $\tF$ & $\tF$ & $\tV$ & $\tV$ & $\tV$ & $\tV$ \\
+    \hline
+  \end{tabular}
+  \caption{Tabela-verdade comparando $p\to q$ e $\neg q \to \neg p$.}
+  \label{tab:equiv_condicional_p_negq_negp}
+\end{table}
+
+Finalizamos esta seção apresentando a \cref{tab:equiv_logicas}, que contém uma
+lista de equivalências lógicas que são comumente utilizadas para simplificar a
+análise de expressões lógicas complexas. Encorajamos o leitor a refletir com
+calma sobre cada uma delas e escrever a tabela-verdade para verificar de fato
+que se tratam de equivalências lógicas.
+
+\begin{table}[h!]
+  \centering
+  \caption{Equivalências lógicas.}
+  \label{tab:equiv_logicas}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Propriedade} & \textbf{Equivalências} \\
+    \midrule
+    \multirow{2}{*}{Elemento neutro} & $p \land \tV \equiv p$ \\
+                         & $p \lor \tF \equiv p$ \\
+    \midrule
+    \multirow{2}{*}{Dominação} & $p \lor \tV \equiv \tV$ \\
+                         & $p \land \tF \equiv \tF$ \\
+    \midrule
+    \multirow{2}{*}{Idempotência} & $p \lor p \equiv p$ \\
+                         & $p \land p \equiv p$ \\
+    \midrule
+    \multirow{1}{*}{Dupla negação} & $\neg(\neg p) \equiv p$ \\
+    \midrule
+    \multirow{2}{*}{Comutatividade} & $p \lor q \equiv q \lor p$ \\
+                         & $p \land q \equiv q \land p$ \\
+    \midrule
+    \multirow{2}{*}{Associatividade} & $(p \lor q) \lor r \equiv p \lor (q \lor r)$ \\
+                         & $(p \land q) \land r \equiv p \land (q \land r)$ \\
+    \midrule
+    \multirow{2}{*}{Distributividade} & $p \lor (q \land r) \equiv (p \lor q) \land (p \lor r)$ \\
+                         & $p \land (q \lor r) \equiv (p \land q) \lor (p \land r)$ \\
+    \midrule
+    \multirow{2}{*}{Leis de De Morgan} & $\neg(p \land q) \equiv \neg p \lor \neg q$ \\
+                         & $\neg(p \lor q) \equiv \neg p \land \neg q$ \\
+    \midrule
+    \multirow{2}{*}{Absorção} & $p \lor (p \land q) \equiv p$ \\
+                         & $p \land (p \lor q) \equiv p$ \\
+    \midrule
+    \multirow{2}{*}{Negação} & $p \lor \neg p \equiv \tV$ \\
+                         & $p \land \neg p \equiv \tF$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Predicados e quantificadores}
+
+Até agora, lidamos com proposições, que são afirmações com um valor-verdade
+fixo, seja ele $\tV$ ou $\tF$. Contudo, podemos estender o conceito de
+proposições para que a veracidade de uma afirmação dependa de variáveis. Por
+exemplo, considere a seguinte afirmação:
+%
+\begin{Quote}
+  $P(x):$ O número inteiro positivo $x$ é um número par.
+\end{Quote}
+%
+Indicamos a afirmação acima por $P(x)$ porque $x$ é um número que a princípio
+não conhecemos ou que não foi explicitado e a veracidade da afirmação depende
+totalmente do valor que $x$ pode assumir. Assim, para cada valor de $x$, a
+afirmação $P(x)$ assume um valor-verdade e, portanto, se torna uma proposição. Por
+exemplo, $P(2)$ é uma proposição verdadeira, enquanto que $P(3)$ é uma
+proposição falsa. A seguinte definição estende esse conceito para proposições
+mais gerais.
+
+\begin{definition}
+\index{predicado}
+\index{domínio de predicado}
+  Um \emph{predicado} é uma afirmação que contém uma ou mais \emph{variáveis} e que se torna uma proposição (ou seja, adquire um valor-verdade $\tV$ ou $\tF$) quando valores ou objetos específicos são atribuídos às suas variáveis.
+  O \emph{domínio} de uma variável é o conjunto de valores ou objetos que a variável pode assumir.
+\end{definition}
+%
+Frequentemente, representamos um predicado por uma letra maiúscula seguida das
+variáveis entre parênteses, como $P(x)$ ou $Q(x,y)$. A fim de que um predicado
+esteja bem definido, é preciso explicitar o \emph{domínio} de suas variáveis,
+que é o conjunto em que elas podem assumir valores. Por exemplo, o predicado
+$P(x)$ dado como exemplo no início desta seção tem como domínio o conjunto dos
+inteiros positivos.
+
+\begin{example}
+  Considere os seguintes predicados:
+  \begin{Quote}
+    $P(x,y):$ Os números reais $x$ e $y$ são tais que $x = y/2$.\\
+    $Q(A):$ \;\, O conjunto $A$ contém dois elementos.\\
+    $R(x):$ \;\;\, $x^2 \neq 2$.
+  \end{Quote}
+  O predicado $P$ explicita o seu domínio como o conjunto dos pares de números
+  reais $(x,y)$. Já o predicado $Q$ não deixa claro o seu domínio, mas podemos
+  assumir que é a classe de todos os conjuntos possíveis. Da mesma forma, $R$
+  não define o seu domínio, mas nesse caso, há diversas possibilidades razoáveis
+  para a escolha do domínio de $R$. Por exemplo, o domínio poderia ser o
+  conjunto dos números reais ou o conjunto dos números racionais. Para os
+  racionais, $R(x)$ é sempre falso, qualquer que seja o valor de $x$, mas se o
+  domínio é o conjunto dos números reais, então $x = \sqrt{2}$ é um valor para o
+  qual $R(x)$ é verdadeiro. Mas já discutimos que não pode haver ambiguidade em
+  matemática. Portanto, é essencial que deixemos claro na definição de um
+  predicado o seu domínio:
+  \begin{Quote}
+    $R(x):$ \;\;\, O número real $x$ é tal que $x^2 \neq 2$.
+  \end{Quote}
+\end{example}
+
+Em lógica, predicados expressam propriedades ou relações. Contudo, para
+determinar a extensão em que uma propriedade é válida -- se para todos os
+elementos de um conjunto ou para ao menos um -- é necessário o uso de
+\emph{quantificadores}. Por exemplo, gostaríamos de um jeito curto e preciso de
+expressar a proposição "\emph{todo} número natural é par". Fazemos isso na definição a seguir.
+\begin{definition}
+\index{quantificador universal}
+\index{para todo}
+  Seja $P(x)$ um predicado e $D$ o domínio de $x$. Escrevemos $\forall x \in D,
+  P(x)$ para indicar a proposição $p$ que afirma que $P(x)$ é verdadeiro para
+  todo $x \in D$, i.e.,
+  \begin{Quote}
+    $\forall x \in D, P(x):$ \textbf{Para todo} $x \in D$, é verdade que $P(x)$.
+  \end{Quote}
+  Quando o domínio de $x$ estiver claro pelo contexto, podemos escrever somente
+  $\forall x P(x)$ em vez de $\forall x \in D, P(x)$.
+\end{definition}
+\begin{remark}
+  Note que $\forall x P(x)$ é uma proposição falsa se, e somente se, houver
+algum $x \in D$ para o qual o predicado $P(x)$ é falso. 
+\end{remark}
+A observação acima nos dá o gancho para definir um conceito importantíssimo.
+\begin{definition}
+Dada uma proposição \(p: \forall x\in D, P(x)\), um elemento \(x \in D\) para o
+qual \(P(x)\) é falso é chamado de \emph{contraexemplo} para a proposição \(p\).
+\end{definition}
+\begin{example}
+Considere o seguinte predicado $P(x)$, cujo domínio de $x$ é o conjunto $D =
+\{2,3,5,7,11,13,17\}$:
+\begin{Quote}
+  $P(x):$ $x$ é um número primo.
+\end{Quote}
+A proposição $\forall x P(x)$ é verdadeira, pois todo número $x \in D$ é de fato
+um número primo. Agora suponha que o domínio de $x$ é o conjunto de todos os
+números inteiros positivos. Então, nesse caso, a proposição $\forall x P(x)$ é
+falsa, pois $x=4$ é um contraexemplo para essa proposição, uma vez que $P(4)$ é
+falso.
+\end{example}
+
+Muitas vezes queremos indicar a existência de pelo menos um elemento em um
+conjunto que satisfaz uma determinada propriedade. Para isso, usamos o
+quantificador existencial.
+\begin{definition}
+\index{quantificador existencial}
+\index{existe}
+Seja $P(x)$ um predicado e $D$ o domínio de $x$. Denotamos por $\exists x \in D, P(x)$
+a proposição que afirma que $P(x)$ é verdadeiro para pelo menos um $x \in D$,
+i.e.,
+\begin{Quote}
+  $\exists x\in D, P(x):$ \textbf{Existe} $x \in D$ para o qual é verdade que $P(x)$.
+\end{Quote}
+Quando o domínio de $x$ estiver claro pelo contexto, podemos escrever somente
+$\exists x P(x)$ em vez de $\exists x \in D, P(x)$.
+\end{definition}
+\begin{remark}
+  Note que $\exists x P(x)$ é uma proposição falsa se, e somente se, $\forall x (\neg P(x))$ for verdadeiro.
+\end{remark}
+\begin{example}
+  Considere o seguinte predicado $P(x)$, cujo domínio de $x$ é o conjunto $D = \{1,2,3,5,8,13,21\}$:
+  \begin{Quote}
+    $P(x):$ $x$ é um número composto\footnote{Um número \emph{composto} é um número natural maior que 1 que não é primo.}.
+  \end{Quote}
+  A proposição $\exists x P(x)$ é verdadeira, pois se tomarmos $x = 8$, então
+  temos que $P(x)$ é verdadeiro, uma vez que basta que exista um número $x \in
+  D$ para o qual $P(x)$ é verdadeiro. Agora suponha que o domínio de $x$ é o
+  conjunto $D'$ de todos os números primos. Nesse caso, a proposição $\exists
+  x\in D', P(x)$ é falsa, pois todo número $x \in D'$ é primo (não é composto),
+  e portanto $\forall x\in D', \neg P(x)$ é verdadeiro.
+\end{example}
+
+Caso você estivesse muito atento ao ler o exemplo anterior, pode ter percebido
+que talvez haja uma relação entre os quantificadores universal e existencial, de
+um modo bem amplo. De fato, a negação da proposição \(\exists x P(x)\) é a
+proposição \(\forall x (\neg P(x))\). Pois a fim de que \(\exists x P(x)\) seja
+falso, devemos ter \(P(x)\) falso para todo \(x\) em seu domínio. Por outro
+lado, a negação da proposição \(\forall x P(x)\) é a proposição \(\exists x
+(\neg P(x))\). Pois agora, a fim de que \(\forall x P(x)\) seja falso, devemos
+ter \(P(x)\) falso para algum \(x\) em seu domínio. O símbolo $\nexists$ é uma
+notação bastante comum para a negação do quantificador existencial. O
+equivalente para o quantificador universal já não é tão comum.
+
+Agora que já entendemos os quantificadores, estamos prontos para formular
+expressões lógicas mais complexas. Por exemplo, se $P(x,y)$ é um predicado com
+duas variáveis $x$ e $y$ cujos domínios são $X$ e $Y$, respectivamente, então
+podemos considerar a seguinte proposição:
+\begin{Quote}
+  $\forall x \exists y P(x,y):$ Para todo $x \in X$, existe $y \in Y$ para o qual é verdade que $P(x,y)$.
+\end{Quote}
+%
+De forma similar, podemos considerar a proposição $\exists x \forall y P(x,y)$,
+ou a proposição $\forall x \forall y P(x,y)$, ou ainda a proposição $\exists x
+\exists y P(x,y)$. Essas duas últimas, no caso em que as variáveis $x$ e $y$
+possuem o mesmo domínio, é comum escrevermos apenas $\forall x,y P(x,y)$ ou
+$\exists x,y P(x,y)$. 
+\begin{remark}
+Atenção especial deve ser dada à ordem dos quantificadores. Por exemplo, as
+proposições $\forall x \exists y P(x,y)$ e $\exists x \forall y P(x,y)$
+\emph{não} são equivalentes. Por exemplo, se $P(x,y)$ é o predicado "$x+y=1$",
+então $\forall x \exists y P(x,y)$ é verdadeiro, pois para cada $x$ existe um
+$y$ tal que $x+y=1$. No entanto, $\exists x \forall y P(x,y)$ é falso, pois não
+existe um $x$ tal que $x+y=1$ para todo $y$. 
+\end{remark}
+
+Leia o seguinte exemplo com atenção, pois agora conseguimos conectar os
+quantificadores com o conceito de limite que você viu ou verá em suas aulas de
+cálculo.
+
+\begin{example}
+  A definição de limite de uma função real é comumente formulada com a ajuda de
+  quantificadores lógicos. Por exemplo, suponha que $f$ é uma função real
+  definida em um intervalo aberto\footnote{Um \emph{intervalo aberto} $(c, d)$ é
+  o conjunto $\{x \in \mathbb{R} : c < x < d\}$, com $c, d \in \mathbb{R}$.}
+  contendo um número real $a$. 
+  
+  Dizemos que $\displaystyle \lim_{x\to a} f(x) = L$ se é verdade que para
+  todo número real $\varepsilon >0$, existe um número real $\delta >0$ tal que
+  $|f(x)-L| \leq \varepsilon$, sempre que $x$ é um número real satisfazendo
+  $|x-a| \leq \delta$ (veja a Figura~\ref{fig:limite} para uma visualização).
+  Podemos escrever essa definição da seguinte forma:
+  $$
+    \displaystyle \lim_{x\to a} f(x) = L: \forall \varepsilon > 0, \exists \delta > 0, \forall x \in \mathbb{R}
+    \;\left(|x-a| \leq \delta \rightarrow |f(x)-L| \leq \varepsilon\right).
+  $$
+  A negação da proposição acima então tem a seguinte forma:
+  $$
+    \displaystyle \lim_{x\to a} f(x) \neq L: \exists \varepsilon > 0, \forall \delta > 0, \exists x \in \mathbb{R}
+    \;\left(|x-a| \leq \delta \land |f(x)-L| > \varepsilon\right).
+  $$
+  Em particular, dizemos que o limite de $f$ em $a$ existe se $\exists L \in
+  \mathbb{R} (\displaystyle \lim_{x\to a} f(x) = L)$. Portanto, o simples fato
+  de que existe o limite de uma função em um ponto específico envolve o uso de
+  quatro quantificadores lógicos.
+\end{example}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=1.5, thick, font=\small]
+        % Axes
+        \draw[->] (-0.5,0) -- (4,0) node[right] {$x$};
+        \draw[->] (0,-0.5) -- (0,3) node[above] {$f(x)$};
+
+        % Function
+        \draw[domain=0.5:3.5, smooth, variable=\x, violet!80!black, ultra thick] plot ({\x}, {0.2*\x^2 + 0.5});
+
+        % Point (a, L)
+        \def\a{2.3}
+        \def\L{1.5587} % 0.2*(2.3^2) + 0.5
+        \def\deltaVal{0.4}
+        \def\epsilonVal{0.4}
+
+        % Lines
+        \draw[dashed, gray!50] (\a, 0) node[below, black] {$a$} -- (\a, \L);
+        \draw[dashed, gray!50] (0, \L) node[left, black] {$L$} -- (\a, \L);
+        
+        % Delta neighborhood (x-axis focus)
+        \draw[violet!70, thick] (\a-\deltaVal, 0.05) -- (\a-\deltaVal, -0.05) node[below, font=\scriptsize] {$a-\delta$};
+        \draw[violet!70, thick] (\a+\deltaVal, 0.05) -- (\a+\deltaVal, -0.05) node[below, font=\scriptsize] {$a+\delta$};
+        \draw[violet!10, fill=violet!10, opacity=0.4] (\a-\deltaVal, 0) rectangle (\a+\deltaVal, 3);
+        
+        % Epsilon neighborhood (y-axis focus)
+        \draw[blue!60!violet, thick] (0.05, \L-\epsilonVal) -- (-0.05, \L-\epsilonVal) node[left, font=\scriptsize] {$L-\epsilon$};
+        \draw[blue!60!violet, thick] (0.05, \L+\epsilonVal) -- (-0.05, \L+\epsilonVal) node[left, font=\scriptsize] {$L+\epsilon$};
+        \draw[blue!20!violet, fill=blue!20!violet, opacity=0.2] (0, \L-\epsilonVal) rectangle (4, \L+\epsilonVal);
+
+        % Point on curve
+        \filldraw[violet!80!black] (\a, \L) circle (1.5pt) node[anchor=north west, black] {$P$};
+    \end{tikzpicture}
+    \caption{Representação visual da definição de limite.}
+    \label{fig:limite}
+\end{figure}
+
+
+
+Por fim, definimos um último quantificador que é uma variante do quantificador
+existencial e que é bastante utilizado em matemática.
+
+\begin{definition}
+\index{quantificador de unicidade}
+\index{existe um único}
+Seja $P(x)$ um predicado e $D$ o domínio de $x$. Denotamos por $\exists! x \in
+D, P(x)$ a proposição que afirma que $P(x)$ é verdadeiro para exatamente um $x
+\in D$.
+Escrevemos $\exists! x \in D, P(x)$, corresponde à proposição dada pela seguinte afirmação:
+  \begin{Quote}
+    $\exists! x \in D, P(x):$ \textbf{Existe um único} $x \in D$ para o qual é verdade que $P(x)$.
+  \end{Quote}
+   Quando o domínio de $x$ estiver claro pelo contexto, podemos escrever somente
+   $\exists! x P(x)$ em vez de $\exists! x \in D, P(x)$.
+\end{definition}
+
+Em outras palavras, $\exists!
+x P(x)$ significa que $\exists xP(x)$ é uma proposição verdadeira e, adicionalmente, se $x$ e $y$ são variáveis para os quais $P(x)$ e $P(y)$ são ambos verdadeiros, então devemos ter $x=y$.
+Podemos expressar isto da seguinte forma:
+\begin{Quote}
+  $\exists! x P(x):$ $(\exists x P(x)) \land ( \forall x,y ( (P(x) \land P(y)) \rightarrow (x=y)))$.
+\end{Quote}
+
+\begin{example}
+  Considere o seguinte predicado $P(x)$, cujo domínio de $x$ é o conjunto $D =
+  \{2,4,8,16,32,64\}$:
+  \begin{Quote}
+    $P(x):$ $x$ é um número primo.
+  \end{Quote}
+  Então a proposição $\exists! x P(x)$ é verdadeira, pois existe apenas um
+  número primo pertencente ao conjunto $D$, a saber, $x=2$. Mas digamos que o
+  domínio de $x$ é, na verdade, o conjunto dos números inteiros positivos.
+  Então, neste caso, a proposição $\exists!x P(x)$ é falsa, pois $2$ e $3$ são
+  dois elementos no domínio de $x$ para o qual $P(x)$ é verdadeiro. Agora
+  suponha que o domínio de $x$ é o conjunto $D = \{1,4,6,8,9,10,12\}$. Nesse
+  caso, a proposição $\exists!x P(x)$ também é falsa, pois não existe nenhum $x
+  \in D$ para o qual $P(x)$ é verdadeira.
+\end{example}
+
+Note que a negação de $\exists!xP(x)$ é equivalente a dizer que $P(x)$ é falso, para todo $x$, ou que existem dois elementos distintos $x$ e $y$ no domínio para os quais temos $P(x)$ e $P(y)$ ambos verdadeiros.
+Isto é,
+\begin{Quote}
+  $\neg\exists!xP(x):$ $(\forall x \neg P(x)) \lor (\exists x,y (P(x) \land P(y) \land (x\neq y)))$.
+\end{Quote}
+
+
+\section{Estratégias de prova}
+
+Muitas vezes, a demonstração de uma propriedade matemática envolve a manipulação
+de sentenças que contêm quantificadores. Nesta seção, exploraremos como a
+estrutura dos quantificadores $\forall$ e $\exists$ orienta o fluxo de uma prova
+e como podemos utilizar os conceitos de lógica proposicional para validar
+afirmações que dependem de variáveis em um domínio.
+Considere a seguinte proposição:
+\begin{prop}
+  \label{prop:par_impar}
+  Seja $x \in \mathbb{Z}$. Se $3x+3$ é par, então $x$ é ímpar.
+\end{prop}
+
+Vamos demonstrar a Proposição~\ref{prop:par_impar} de três formas diferentes:
+\emph{prova direta}, \emph{prova por contrapositiva} e \emph{prova por
+contradição}. Note que não é necessário escrever a
+Proposição~\ref{prop:par_impar} como: $P(x): \forall x \in \mathbb{Z}, 3x+3
+\text{ é par} \rightarrow (x \text{ é ímpar})$. Utilizamos a linguagem por
+extenso para facilitar a compreensão e fluidez da leitura.
+
+
+\subsection{Direta}
+Iniciamos com uma prova direta, que dadas proposições $p_1,p_2,\dots,p_k$ que
+sabemos que são verdadeiras como premissas, utilizamos as regras de lógica
+proposicional para concluir que uma proposição $q$ é verdadeira. Por exemplo, na
+Proposição~\ref{prop:par_impar}, temos duas premissas (ou hipóteses): ``$x\in
+\mathbb{Z}$'' e ``$3x+3$ é par''. Nosso objetivo é concluir que a proposição
+``$x$ é ímpar'' é verdadeira.
+
+\begin{proof}[Prova da Proposição~\ref{prop:par_impar} - Direta]
+  Suponha que $x$ é um inteiro e que $3x+3$ é par. Como $3x+3$ é par, existe $k
+  \in \mathbb{Z}$ tal que $3x+3 = 2k$. Assim, isolando o termo que contém $x$,
+  temos que 
+  $$
+  3x = 2k - 3 = 2(k-2) + 1,
+  $$
+  que mostra que $3x$ é ímpar. Como o produto de dois números (nos referimos aos
+  números $3$ e $x$ é ímpar se e somente se ambos são ímpares, e $3$ é ímpar,
+  então $x$ certamente é ímpar.
+\end{proof}
+Perceba que o que fizemos na demonstração acima foi provar uma série de
+implicações lógicas. De fato, considere as seguintes proposições:
+\begin{itemize}
+  \item $q$: O produto de dois números é ímpar se e somente se ambos são
+  ímpares.
+  \item $r$: $3$ é ímpar.
+  \item $P_1(x)$: $x\in \mathbb{Z}$;
+  \item $P_2(x)$: $3x+3$ é par;
+  \item $P_3(x)$: $\exists k\in \mathbb{Z}$ tal que $3x+3 = 2k$;
+  \item $P_4(x)$: $3x$ é ímpar;
+  \item $Q(x)$: $x$ é ímpar.
+\end{itemize}
+Note que a demonstração que fizemos da Proposição~\ref{prop:par_impar}, em que
+inicialmente supomos que $P_1(x)$ e $P_2(x)$ são verdadeiras e nosso objetivo é
+confirmar $Q(x)$.
+$$
+P_1(x) \land P_2(x) \to P_3(x) \to P_4(x).
+$$
+Como $P_4(x)$ é verdadeira, temos
+$$
+P_4(x) \land q \land r \to Q(x).
+$$
+Mas concordemos que seria muito entediante ler uma prova como essa,
+especialmente dado que sabemos escrever uma prova bem mais fluida como a que
+escrevemos na prova direta. Mas talvez você ainda assim não tenha ficado
+satisfeito com a demonstração que apresentamos. Apresentamos a seguir uma outra
+estratégia para demonstrar resultados matemáticos.
+
+\subsection{Contrapositiva}
+
+Lembre da Definição~\ref{def:contrapositiva} que, dadas proposições $p$ e $q$, a
+expressão $\neg q \to \neg p$ é o que chamamos de contrapositiva da proposição
+$p\to q$. Na prova a seguir, vamos utilizar essa estratégia para provar a
+Proposição~\ref{prop:par_impar}.
+
+\begin{proof}[Prova da Proposição~\ref{prop:par_impar} - Contrapositiva]
+Mostraremos, por contrapositiva, que se $x$ não é ímpar (ou seja, $x$ é par),
+então $3x+3$ não é par (ou seja, $3x+3$ é ímpar). Assim, suponha que $x$ seja um
+número inteiro par. Assim, por definição, existe um inteiro $k$ tal que $x =
+2k$. Portanto, 
+  \[
+    3x + 3 = 3(2k) + 3 = 6k + 3 = 6k + 2 + 1 = 2(3k + 1) + 1.
+  \]
+  Note que como $k$ é um inteiro, $3k+1$ também é um inteiro. Assim, Pela
+  igualdade acima, concluímos que $3x+3$ é ímpar.
+\end{proof}
+
+\subsection{Contradição}
+
+Apresentamos ainda uma outra forma de demonstrar resultados matemáticos, em que
+assumimos que o que queremos provar é falso e mostramos que isso leva a uma
+contradição, algum absurdo. Antes de apresentarmos a prova, vamos inicialmente
+entender exatamente que proposição estamos querendo provar, que é a seguinte
+proposição $q$ em que $P(x)$ e $Q(x)$ são, respectivamente ``$3x+3$ é par''
+e ``$x$ é ímpar''.  
+\begin{Quote}
+  $q: \forall x \in \mathbb{Z}, P(x) \to Q(x)$.
+\end{Quote}
+Lembre que, dadas proposições $p$ e $q$, a expressão $\neg(p \to q)$ é
+equivalente a $p \land \neg q$. Assim, nosso objetivo é equivalente a mostrar
+que a proposição
+\begin{Quote}
+  $q: \forall x \in \mathbb{Z}, P(x) \land \neg Q(x)$.
+\end{Quote}
+é verdadeira e é exatamente o que fazemos na demonstração a seguir.
+\begin{proof}[Prova da Proposição~\ref{prop:par_impar} - Contradição]
+  Suponha, por contradição, que $3x+3$ é par e que $x$ é par. Como $x$ é par,
+  existe um inteiro $k$ tal que $x = 2k$. Assim, temos que
+  \[
+    3x + 3 = 3(2k) + 3 = 6k + 3 = 2(3k + 1) + 1.
+  \]
+  Logo, $3x+3$ é ímpar. Porém sabemos, por hipótese, que $3x+3$ é par, uma
+  contradição, uma vez que nenhum número é par e ímpar ao mesmo tempo. Logo,
+  nossa suposição de que $x$ é par estava errada, e portanto $x$ é ímpar.
+\end{proof}
+
+Vale à pena refletirmos sobre o porquê da prova por contradição ser de fato uma
+demonstração válida. Utilizamos a prova por contradição para provar uma
+afirmação do tipo $p \to q$. Inicialmente \textbf{supomos} que a afirmação é
+falsa, i.e., que $p \land \neg q$ (que é equivalente a $\neg(p \to q)$) é
+verdadeira. Com isso, temos como hipótese para utilizar em nossa prova que $p$ e
+$\neg q$ são verdadeiras. Utilizando esses fatos e implicações lógicas, obtemos
+novas proposições $p_1, p_2, \dots, p_k$, até que chegamos a uma contradição
+(uma proposição cujo valor-verdade é sempre $\tF$. No caso, obtivemos a
+proposição ``$3x+3$ é par e $3x+3$ é ímpar'', que é falsa). Para uma melhor
+visualização, note que seguimos a sequência abaixo de implicações lógicas,
+obtendo sempre proposições verdadeiras, até que chegamos a uma contradição.  
+$$
+\neg (p \to q) \to p_1 \to p_2 \to \dots \to p_k \to \tF.
+$$
+Mas como $p_1, p_2, \dots, p_k$ são verdadeiras e a implicação $p_k \to \tF$ é
+verdadeira, a única possibilidade de se obter uma contradição como obtemos é
+termos iniciado a prova com uma proposição falsa. Mas a proposição que começamos
+foi $\neg (p \to q)$. Portanto, como concluímos que $\neg (p \to q)$ não é
+válida, sua negação, que é $p \to q$, é verdadeira.
+
+
+\section{Escolhendo a melhor estratégia de demonstração}
+
+No caso da Proposição~\ref{prop:par_impar}, em que mostramos que se um número
+inteiro $x$ é tal que $3x+3$ é par, então $x$ é ímpar, percebemos que todas as
+estratégias que utilizamos nos forneceram provas simples. No entanto, a escolha
+da estratégia de prova pode fazer a diferença para conseguirmos demonstrar um
+resultado ou não. Vamos analisar o seguinte resultado simples.
+\begin{thm}
+  \label{prop:xy_maior_100}
+  Sejam $x$ e $y$ números reais positivos. Se $xy > 100$, então $x > 10$ ou $y >
+  10$.
+\end{thm}
+Sem pensar muito, podemos imediatamente partir para uma prova direta. Vamos
+analisar com cuidado a prova abaixo.
+\begin{proof}[Prova direta do Teorema~\ref{prop:xy_maior_100}]
+  Suponha que $xy > 100$. Queremos mostrar que $x > 10$ ou $y > 10$. Para isso,
+  consideremos dois casos possíveis de valores para $x$: certamente temos que ou
+  $x \leq 10$ ou $x > 10$. Ora, mas se $x > 10$, então já obtivemos o que
+  queríamos demonstrar, de modo que podemos assumir daqui por diante que $x \leq
+  10$.
+
+  Como sabemos que $x$ é positivo, podemos dividir ambos os lados da nossa
+  hipótese por $x$ sem alterar o sinal da desigualdade, obtendo
+  $$
+  y > \frac{100}{x}.
+  $$
+  Sabendo que $0 < x \le 10$, temos $1/x \geq 1/10$. Assim, multiplicando
+  ambos os lados por $100$ (que é positivo), obtemos
+  $$
+  \frac{100}{x} \ge \frac{100}{10} = 10.
+  $$
+  Finalmente, concluímos que
+  $$
+  y > \frac{100}{x} \ge 10.
+  $$
+  Logo, $y > 10$. Portanto, mostramos que ou $x > 10$ ou $y > 10$, que ocorre
+  sempre que $x < 10$. Em ambos os casos temos $x > 10$ ou $y > 10$, como
+  queríamos.
+\end{proof}
+
+Podemos nos dar por satisfeitos, mas vamos analisar como ficaria uma prova
+por contradição. O ponto chave que devemos entender é o seguinte: na prova
+direta, supomos inicialmente que $xy > 100$, mas isso não nos fornece uma
+informação imediatamente útil. Foi preciso utilizar esse fato para obter $y >
+100/x$, mas essa informação foi útil somente após percebermos que por podermos
+assumir (nesse ponto da prova) que $x \leq 10$, que conseguimos combinar esses
+dois fatos para mostrar que $y \geq 10$.
+
+Mas se tentarmos provar o resultado por contradição, inicialmente consideramos
+dois números reais $x$ e $y$ quaisquer e assumimos que o resultado é falso, isto é,
+que $\neg(xy > 100) \to (x > 10 \lor y > 10)$, que é equivalente a $xy > 100
+\land \neg(x > 10 \lor y > 10)$, que é equivalente a $xy > 100 \land x \leq 10
+\land y \leq 10$, que é a forma que iremos utilizar (ufa!). Mas assim, já
+começamos com três proposições para trabalharmos, $xy > 100$, $x \leq 10$ e $y
+\leq 10$, e nosso objetivo é chegar em alguma contradição. Vejamos como a prova
+por contradição fica simples, curta e elegante nesse caso.
+\begin{proof}[Demonstração por contradição do Teorema~\ref{prop:xy_maior_100}]
+Dados inteiros positivos $x$ e $y$, suponha por contradição que $xy > 100$ e
+\begin{equation}
+  \label{eq:x_y_menor_10}
+  x \leq 10 \text{ e } y \leq 10.
+\end{equation}
+Pelas desigualdades em~\eqref{eq:x_y_menor_10}, temos $xy \leq 100$, uma
+contradição com $xy > 100$.
+\end{proof}
+
+Mas caso você ainda não esteja satisfeito com nossa prova, você pode pensar que
+talvez seja uma pessoa que não se dá muito bem com contradições. Mas neste caso
+você está completamente certo. Ao buscar uma prova por contrapositiva, nos
+deparamos com um argumento ainda mais simples.
+\begin{proof}[Demonstração por contrapositiva do Teorema~\ref{prop:xy_maior_100}]
+  Suponha que $x$ e $y$ sejam inteiros positivos e que $x \leq 10$ e $y \leq
+  10$. Assim, $xy \leq 100$.
+\end{proof}
+
+
+Para que não passemos a impressão de que sempre a prova direta é mais complicada
+que a Demonstração por contradição, e que essa é mais complicada que a prova por
+contrapositiva, vamos analisar um outro resultado. Mais uma vez, demonstraremos
+o mesmo resultado de três maneiras diferentes. Motivados pelo exemplo anterior,
+podemos nos jogar diretamente em uma prova por contrapositiva.
+
+\begin{thm}
+  \label{prop:x2_menor_x}
+  Seja $x$ um número real. Se $0 < x < 1$, então $x^2 < x$.
+\end{thm}
+
+\begin{proof}[Demonstração do Teorema~\ref{prop:xy_maior_100} por contrapositiva]
+Suponha que $x^2 \ge x$. Queremos mostrar que não vale que $0 < x < 1$, mas isso
+é uma conjunção disfarçada, que equivale a $x > 0$ e $x < 1$. Assim, nosso
+objetivo é provar que $x \leq 0$ ou $x \geq 1$. Como $x^2 \geq x$, temos que
+$x^2 - x \geq 0$, que fatoramos da seguinte forma:
+$$
+x(x - 1) \ge 0.
+$$
+Para que o produto de dois números reais seja não negativo, existem duas
+possibilidades, que analisamos a seguir, mostrando que temos $x \geq 1$ em um
+caso e  $x \leq 0$ no outro.
+
+\noindent\textbf{Caso 1 ($x \ge 0$ e $x - 1 \ge 0$):} Por hipótese, vale que $x
+\geq 1$.
+
+\noindent\textbf{Caso 2 ($x \le 0$ e $x - 1 \le 0$):} Por hipótese,
+temos $x \leq 0$.
+
+Como no primeiro caso obtivemos $x \geq 1$ e no segundo caso $x\leq 0$, em ambos
+os casos conseguimos mostrar que $x\geq 1$ ou $x\leq 0$, como queríamos.
+\end{proof}
+
+Agora que temos um pouco de experiência, talvez essa prova cause um certo
+incômodo, talvez algo nos diga que há uma prova mais simples. Por que esse
+sentimento surge? Essencialmente, a lógica nos forçou a transformar um problema
+simples de desigualdade em um estudo de sinais de uma parábola. A introdução do
+conectivo ``ou'' exigiu uma ramificação em casos, aumentando a chance de
+cometermos erros.
+
+O problema de analisar uma disjunção some quando fazemos uma prova por
+contradição, pois iremos supor que a hipótese $x > 0$ e $x < 1$ é verdadeira, e
+que $x^2 \geq x$.
+
+\begin{proof}[Demonstração por contradição do Teorema~\ref{prop:xy_maior_100} por contradição]
+Suponha, por contradição, que $x > 0$ e $x < 1$ e que $x^2 \ge x$. Como $x > 0$
+podemos dividir ambos os lados da nossa suposição $x^2 \ge x$ por $x$ sem
+alterar o sinal da desigualdade, obtendo $x \geq 1$, o que contradiz a hipótese
+de que $x < 1$. 
+\end{proof}
+
+Perceba que essa prova é consideravelmente mais clara e curta que a prova que
+demos por contradição. Mas no caso desse resultado, a prova direta consegue ser
+ainda mais curta e simples.
+
+\begin{proof}[Prova direta do Teorema~\ref{prop:xy_maior_100}]
+Suponha que $x > 0$ e $x < 1$. Como $x$ é positivo, de $x < 1$, temos que $x^2 <
+x$, como queríamos.
+\end{proof}
+
+
+
+
+
+
+
+
+
+%%%%%%%%%%
+\chapter{Teoria básica de conjuntos}
+
+Para avançarmos na matemática formal, precisamos de uma base sólida. A Teoria
+dos Conjuntos nos fornece essa base.
+
+\begin{definition}
+\index{conjunto}\index{cardinalidade}
+Um \emph{conjunto} é, de forma intuitiva,
+uma coleção bem definida de objetos. Esses objetos são chamados de
+\emph{elementos} ou \emph{membros} do conjunto e a relação de pertinência é
+denotada por $a \in A$ (lê-se "$a$ pertence a $A$"). A quantidade de elementos
+de um conjunto $A$ é chamada de \emph{cardinalidade} de $A$ e é denotada por
+$|A|$.
+\end{definition}
+
+Por exemplo, a cardinalidade do conjunto $A = \{1, 2, \dots, 10\}$ é $|A|
+= 10$. 
+
+\begin{definition}
+\index{subconjunto}
+Dizemos que um conjunto $A$ é \emph{subconjunto} de $B$, denotado por $A
+\subseteq B$, se todo elemento de $A$ também é elemento de $B$.
+\end{definition} Vamos escrever
+$A \not\subseteq B$ para denotar que $A$ não é subconjunto de $B$. É importante
+notar que, para todo conjunto $X$, temos que $X \subseteq X$, uma vez que,
+obviamente, todos os elementos de $X$ pertencem a $X$. No início, precisamos ter
+um cuidado para não confundir elementos e subconjuntos de um conjunto. Por
+exemplo, para o conjunto $A = \{1,2,3,\{1\},\{1,4\}\}$ temos $|A|=5$ e $\{1,4\}$
+é um elemento de $A$ (i.e., $\{1,4\} \in A$) mas $\{1,4\}$ não é subconjunto de
+$A$ (i.e., $\{1,4\} \nsubseteq A$), uma vez que apesar de $1\in A$, temos que
+$4\notin A$. Por outro lado, devemos agora conseguir perceber que $\{1\}\in A$ e
+$\{1\} \subseteq A$.
+
+Mas nem todos os conjuntos têm uma quantidade finita de elementos. Já estamos
+acostumados com conjuntos assim, como por exemplo os conjuntos a seguir que já
+são de conhecimento de todos nós:
+\begin{itemize}
+    \item \emph{Naturais}: $\mathbb{N} = \{1, 2, 3, \dots\}$;
+    \item \emph{Inteiros}: $\mathbb{Z} = \{\dots, -2, -1, 0, 1, 2, \dots\}$;
+    \item \emph{Racionais}: $\mathbb{Q} = \{x : \text{existem inteiros $p$ e
+    $q$ com } q\neq 0 \text{ e } x=p/q\}$;
+    \item \emph{Irracionais}: números que não podem ser expressos como razão de dois inteiros, como $\sqrt{2}$ e $\pi$;
+    \item \emph{Reais}: $\mathbb{R}$ (o conjunto dos números que são racionais ou irracionais).
+\end{itemize}
+Por enquanto, vamos ficar apenas com essa noção simplista sobre infinito. Ao
+final deste livro trabalharemos esse fascinante tópico com a atenção que ele
+merece. Tendo discutido conjuntos de cardinalidade infinita, precisamos falar do
+outro extremo, de um conjunto de cardinalidade zero.
+
+\begin{definition}
+\index{conjunto vazio}
+O \emph{conjunto vazio},
+denotado por $\emptyset$, é o único conjunto que não possui elementos, tendo
+assim cardinalidade zero, i.e., $|\emptyset| = 0$.
+\end{definition}
+
+Não confunda $\emptyset$ com
+$\{\emptyset\}$, que é um conjunto cuja cardinalidade é $1$, pois contém o
+conjunto vazio como elemento.
+
+Em matemática, existem muitas formas úteis e práticas de se definir um conjunto.
+Por exemplo, considere o conjunto $A = \{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15\}$.
+Já temos utilizado a notação natural $\{1,2,\dots,15\}$ para denotar o mesmo
+conjunto. Mas outras formas de definir o mesmo conjunto são
+\begin{align*}
+A &= \{x : x\in\mathbb{Z}\text{ e } 1 \leq x \leq 15\},\\
+A &= \{x : x\in\mathbb{N}\text{ e } x \leq 15\}, \text{ e }\\
+A &= \{x : x\in\mathbb{N}\text{ e } x < 16\}.
+\end{align*}
+
+
+
+\section{Operações com conjuntos}
+
+Algumas operações são essenciais entre conjuntos e podemos combiná-las de várias
+formas. Apresentamos a seguir algumas operações básicas sobre conjuntos. Veja a
+Figura~\ref{fig:venn_operations} para uma representação visual das operações
+definidas a seguir.
+\begin{definition}
+\index{união}\index{interseção}\index{diferença}
+ Dados conjuntos $A$ e $B$, definimos as operações de união, interseção e
+ diferença como segue.
+\begin{itemize}
+    \item \emph{União}: $A \cup B = \{x : x\in A\text{ ou } x\in B\}$;
+    \item \emph{Interseção}: $A \cap B = \{x : x\in A\text{ e } x\in B\}$;
+    \item \emph{Diferença}: $A \setminus B = \{x : x\in A\text{ e } x\notin B\}$.
+\end{itemize}
+\end{definition}
+
+\begin{figure}[hbtp]
+\centering
+\begin{tikzpicture}[scale=0.7, transform shape]
+  % Style definitions
+  \tikzset{venn fill/.style={fill=blue!20}}
+  \tikzset{venn circle/.style={draw, thick, circle, minimum size=3.7cm}}
+  \tikzset{venn label/.style={font=\Large}}
+  \tikzset{title/.style={below, font=\bfseries}}
+
+  % União (X \cup Y)
+  \begin{scope}[shift={(0,0)}]
+    \fill[venn fill] (0,0) circle (1.85cm);
+    \fill[venn fill] (2,0) circle (1.85cm);
+    \node[venn circle] (A) at (0,0) {};
+    \node[venn circle] (B) at (2,0) {};
+    \node[venn label] at (-0.8, 0) {$A$};
+    \node[venn label] at (2.8, 0) {$B$};
+    \node[title] at (1,-2.5) {União ($A \cup B$)};
+  \end{scope}
+
+  % Interseção (X \cap Y)
+  \begin{scope}[shift={(7,0)}]
+    \begin{scope}
+      \clip (0,0) circle (1.85cm);
+      \fill[venn fill] (2,0) circle (1.85cm);
+    \end{scope}
+    \node[venn circle] (A) at (0,0) {};
+    \node[venn circle] (B) at (2,0) {};
+    \node[venn label] at (-0.8, 0) {$A$};
+    \node[venn label] at (2.8, 0) {$B$};
+    \node[title] at (1,-2.5) {Interseção ($A \cap B$)};
+  \end{scope}
+
+  % Diferença (X \setminus Y)
+  \begin{scope}[shift={(14,0)}]
+    \begin{scope}
+      \clip (0,0) circle (1.85cm);
+      \fill[venn fill] (0,0) circle (1.85cm);
+      \fill[white] (2,0) circle (1.85cm);
+    \end{scope}
+    \node[venn circle] (A) at (0,0) {};
+    \node[venn circle] (B) at (2,0) {};
+    \node[venn label] at (-0.8, 0) {$A$};
+    \node[venn label] at (2.8, 0) {$B$};
+    \node[title] at (1,-2.5) {Diferença ($A \setminus B$)};
+  \end{scope}
+
+\end{tikzpicture}
+\caption{Diagramas de Venn representando as operações básicas com conjuntos.}
+\label{fig:venn_operations}
+\end{figure}
+Podemos generalizar essas operações naturalmente para múltiplos conjuntos
+$A_1,\dots,A_n$, como a união desses $n$ conjuntos, que é denotada por
+$\bigcup_{i=1}^n A_i$, além da interseção deles, que é denotada por
+$\bigcap_{i=1}^n A_i$.
+
+Apresentamos um resultado clássico que relaciona a cardinalidade da união de
+conjuntos com a cardinalidade de suas interseções. Trata-se de um aperitivo para
+algumas técnicas que exploraremos adiante no curso.
+
+\begin{thm}
+\label{thm:pie2}
+Sejam $A$ e $B$ dois conjuntos finitos. A cardinalidade de $A \cup B$ é
+dada por
+$$|A \cup B| = |A| + |B| - |A \cap B|.$$
+\end{thm}
+\begin{proof}
+Ao somarmos as cardinalidades $|A|$ e $|B|$ com o intuito de obter o total de
+elementos da união, estamos contabilizando os elementos que estão em $A$
+e os elementos que estão em $B$. No entanto, acabamos contando os elementos da
+interseção $A \cap B$ exatamente duas vezes (uma vez quando somamos $|A|$ e
+outra quando somamos $|B|$). Para corrigir essa contagem duplicada e obter
+exatamente a quantidade de elementos de $A \cup B$, basta subtrairmos a
+cardinalidade da interseção $|A \cap B|$ uma vez, chegando ao resultado
+desejado.
+\end{proof}
+
+
+Além de resultados envolvendo a cardinalidade de conjuntos, é importante
+estabelecer propriedades que regem as operações fundamentais. A proposição a
+seguir descreve como a interseção se distribui em relação à união.
+
+\begin{prop}
+\label{prop:intersecao_uniao}
+Dados conjuntos $A$, $B$ e $C$, vale que
+$$
+A \cap (B \cup C) = (A \cap B) \cup (A \cap C).
+$$
+\end{prop}
+
+Antes de iniciarmos a prova, observe que para mostrar que dados conjuntos $X$ e
+$Y$, temos $X = Y$, devemos mostrar que $X \subseteq Y$ e $Y \subseteq X$, que
+indicam que todo elemento de $X$ é também elemento de $Y$ e vice-versa. Assim,
+seguiremos essa estratégia, dividindo nossa demonstração em duas partes.
+
+\begin{proof}[Demonstração da Proposição \ref{prop:intersecao_uniao}]
+Provaremos inicialmente que $A \cap (B \cup C) \subseteq (A \cap B) \cup (A \cap
+C)$. Para isso, considere um elemento $a \in A \cap (B \cup C)$. Pela definição
+de interseção, sabemos que $a \in A$ e que também vale que $a \in B \cup C$.
+Como $a \in A$, se $a \in B$, temos que $a \in (A \cap B)$. Por outro lado, se
+$a \in C$, temos que $a \in (A \cap C)$. Portanto, concluímos que $a \in (A \cap
+B) \cup (A \cap C)$.
+
+Resta demonstrar que se $a \in (A \cap B) \cup (A \cap C)$, então $a \in A \cap
+(B \cup C)$. De fato, se $a \in (A \cap B) \cup (A \cap C)$, então $a \in A \cap
+B$ ou $a \in A \cap C$. Em ambos os casos, $a \in A$. Além disso, se $a \in A
+\cap B$, então $a \in B$, o que implica $a \in B \cup C$. Analogamente, se $a
+\in A \cap C$, então $a \in C$, o que também implica $a \in B \cup C$. Portanto,
+$a \in A$ e $a \in B \cup C$, o que conclui a prova de que $a \in A \cap (B \cup
+C)$.
+\end{proof}
+
+Tiremos um momento para refletir sobre a relação $A \subseteq B$ entre conjuntos
+$A$ e $B$. Se comparamos com a relação de um número inteiro ser menor ou igual a
+outro, temos uma diferença fundamental: para quaisquer dois números inteiros $a$
+e $b$, sabemos que $a \leq b$ ou $b \leq a$. Por outro lado, para quaisquer dois
+conjuntos $A$ e $B$, não é necessário que $A \subseteq B$ ou $B \subseteq A$.
+Por exemplo, se $A = \{1,2,3\}$ e $B = \{2,3,4\}$, temos que $A \not\subseteq B$
+e $B \not\subseteq A$. Essa é uma observação óbvia, mas muito importante.
+Trataremos bem dessas relações mais adiante quando discutirmos \emph{ordens
+parciais e totais}. Mas agora, consideremos a seguinte definição que trata
+daqueles conjuntos $A$ e $B$ em que é verdade que $A \subseteq B$ ou $B
+\subseteq A$.
+
+\begin{definition}
+\index{conjuntos comparáveis}
+Dizemos que dois conjuntos $A$ e $B$ são \emph{comparáveis} se $A \subseteq
+B$ ou $B \subseteq A$, isto é, se um deles está contido no outro.
+\end{definition}
+
+\subsection{Conjuntos comparáveis}
+Considere novamente um conjunto qualquer $A$ com $n$ elementos e considere o
+problema de determinar o tamanho da maior quantidade de subconjuntos de $A$ que
+podemos formar de modo que sejam dois a dois comparáveis. Para facilitar fazer
+referência a essa quantidade, dado um conjunto $A$, definimos a seguinte
+quantidade.
+\begin{definition}
+Seja $A$ um conjunto qualquer. Defina
+\begin{Quote}
+C(A): \text{maior quantidade de subconjuntos de $A$ que são dois a dois
+comparáveis}.
+\end{Quote}
+\end{definition}
+Assim, para resolver o problema em questão, nossa tarefa é determinar o valor de
+$C(A)$ para qualquer conjunto $A$.
+
+Quando nos deparamos com um problema como esse, uma ideia inicial é observar
+alguns exemplos para tentar descobrir que valor estamos buscando. Bem, sem
+pensar muito, podemos tentar verificar se a família de todos os subconjuntos
+possíveis de $A$ é dois a dois comparável. Dado um conjunto $A$ com $n$
+elementos, quantos subconjuntos ele possui? Claramente, para cada elemento de
+$A$, temos duas opções: ou ele está ou não está no subconjunto. Portanto, dado
+um conjunto $A$ com $n$ elementos, podemos formar $2^n$ subconjuntos distintos.
+Assim, $2^n$ é nosso primeiro palpite ingênuo para o valor de $C(A)$. Porém,
+esse é um palpite ruim, pois em qualquer conjunto com pelo menos~3 elementos
+existem pares de subconjuntos que não são comparáveis. Por exemplo, para $A =
+\{1,2,3\}$, temos que os subconjuntos $\{1\}$ e $\{2\}$ de $A$ não são
+comparáveis. Conseguimos assim nossa primeira relação a respeito do valor de
+$C(A)$. Mostramos que $C(A) \leq 2^n - 1$, mas certamente conseguimos fazer bem
+melhor que isso.
+
+Vamos então observar um conjunto $A$ pequeno, considerando que $n=3$, somente
+para tentar ter uma ideia de como podemos construir uma grande coleção de
+subconjuntos comparáveis. Por exemplo, seja $A = \{a_1,a_2,a_3\}$ um conjunto
+qualquer com 3 elementos, percebemos facilmente ser possível formar
+uma coleção com 3 subconjuntos de $A$ que são dois a dois comparáveis. De fato,
+considere a coleção de subconjuntos de $A$ a seguir.
+\begin{align*}
+\mathcal{A} = \{\{a_1\}, \{a_1,a_2\}, \{a_1,a_2,a_3\}\}.
+\end{align*}
+Note que quaisquer dois conjuntos de $\mathcal{A}$ são comparáveis. Assim,
+conseguimos uma coleção de 3 subconjuntos de $A$ que são dois a dois
+comparáveis. 
+
+Tentemos agora estender a ideia discutida anteriormente para conjuntos $A$ com
+$n$ elementos, para qualquer número natural $n$, e não somente $n=3$. Para
+tanto, dado um conjunto $A = \{a_1,a_2,\dots,a_n\}$, considere a coleção
+\begin{align*}
+\mathcal{A} = \{\{a_1\}, \{a_1,a_2\}, \dots, \{a_1,a_2,\dots,a_{n-1} \},
+\{a_1,a_2,\dots,a_{n-1},a_n\}\}
+\end{align*}
+e perceba que quaisquer dois conjuntos de $\mathcal{A}$ são comparáveis. Veja a
+Figura~\ref{fig:subconjuntos_comparaveis} para um esquema visual de
+$\mathcal{A}$.
+\begin{figure}[hbtp]
+\centering
+\begin{tikzpicture}[scale=0.9, transform shape]
+  % An
+  \draw[thick, fill=blue!5, rounded corners=20pt] (-2.0, -2.2) rectangle (8.8, 2.2);
+  \node[font=\large] at (8, 1.7) {$A_n$};
+
+  % A3
+  \draw[thick, fill=blue!10, rounded corners=16pt] (-1.6, -1.8) rectangle (4.8, 1.8);
+  \node[font=\large] at (4, 1.3) {$A_3$};
+
+  % A2
+  \draw[thick, fill=blue!20, rounded corners=12pt] (-1.2, -1.4) rectangle (2.8, 1.4);
+  \node[font=\large] at (2, 0.9) {$A_2$};
+
+  % A1
+  \draw[thick, fill=blue!30, rounded corners=8pt] (-0.8, -1.0) rectangle (0.8, 1.0);
+  \node[font=\large] at (0, 0.5) {$A_1$};
+
+  % elements
+  \filldraw (0,0) circle (2pt) node[below=3pt] {$a_1$};
+  \filldraw (2,0) circle (2pt) node[below=3pt] {$a_2$};
+  \filldraw (4,0) circle (2pt) node[below=3pt] {$a_3$};
+  \node at (6,0) {\Large $\dots$};
+  \filldraw (8,0) circle (2pt) node[below=3pt] {$a_n$};
+
+\end{tikzpicture}
+\caption{Representação de uma família de subconjuntos de $A$ em que quaisquer dois elementos são comparáveis, com $A_1 \subseteq A_2 \subseteq \dots \subseteq A_n$.}
+\label{fig:subconjuntos_comparaveis}
+\end{figure}
+Conseguimos obter uma coleção de $n$ subconjuntos de $A$ que são comparáveis.
+Mas será então que $C(A) = n$? Lembrando da definição de $C(A)$: "maior
+quantidade de subconjuntos de $A$ que são dois a dois comparáveis", percebemos
+que o que acabamos de demonstrar foi que $C(A) \geq n$, pois mostramos que sempre
+existem $n$ subconjuntos de $A$ que são dois a dois comparáveis. Mas então
+lembramos que dois conjuntos são comparáveis se um está contido no outro e que o
+conjunto vazio é subconjunto de qualquer conjunto. Ora, então podemos adicionar
+o conjunto vazio em nossa coleção! Assim, já sabemos que $C(A) \geq n + 1$, pois
+na família a seguir, qualquer par de seus elementos (que são subconjuntos de
+$A$) são comparáveis.
+\begin{align*}
+\mathcal{A} = \{\emptyset, \{a_1\}, \{a_1,a_2\}, \dots, \{a_1,a_2,\dots,a_{n-1} \},
+\{a_1,a_2,\dots,a_{n-1},a_n\}\}.
+\end{align*}
+Mas será que agora acertamos? Talvez exista alguma coleção maior de
+subconjuntos de $A$ em que seus elementos sejam dois a dois comparáveis.
+
+No teorema a seguir demonstramos que também vale que $C(A) \geq n+1$, de onde
+concluímos então que $C(A) = n+1$. Para demonstrar esse resultado, faremos o
+seguinte: vamos provar que toda coleção com $n+2$ subconjuntos de $A$ sempre vai
+ter dois desses subconjuntos que não são comparáveis. Dessa forma, a maior
+quantidade possível desses subconjuntos é $n+1$.
+
+\begin{thm}
+\label{thm:comparacao} 
+Seja $A$ um conjunto com $n$ elementos. Então $C(A) \leq n+1$.
+\end{thm}
+\begin{proof}
+Mostraremos que para toda família $\mathcal{A} = \{A_1, A_2\dots, A_{n+2}\}$ de
+$n+2$ subconjuntos de $A$, existem dois subconjuntos $A_i$ e $A_j$ de $A$ que
+são não comparáveis. Seja $A_i \subseteq A$ um elemento qualquer de
+$\mathcal{A}$. Como $A$ tem $n$ elementos, a cardinalidade de $A_i$ pode assumir
+valores no conjunto $\{0, 1, 2, \dots, n\}$, que tem cardinalidade $n+1$. Logo,
+existem $n+1$ cardinalidades possíveis para os elementos de $\mathcal{A}$. Mas
+como $\mathcal{A}$ tem $n+2$ elementos, então obrigatoriamente dois elementos de
+$\mathcal{A}$, digamos $A_i$ e $A_j$, certamente têm a mesma cardinalidade. Mas
+note que como $A_i$ e $A_j$ são conjuntos distintos, é impossível que tendo a
+mesma cardinalidade eles estejam um contido no outro. Portanto, concluímos que
+$A_i$ e $A_j$ não são comparáveis. Com isso, concluímos a prova do teorema.
+\end{proof}
+
+
+\subsection{Mais operações e identidades fundamentais}
+
+Além das três operações fundamentais já apresentadas, existem outras construções
+essenciais na Teoria dos Conjuntos. A fim de expandirmos nossa caixa de
+ferramentas, vamos definir um conjunto de referência, em que os elementos de
+todos os conjuntos que estamos trabalhando vão fazer parte. Em muitos contextos,
+todos os conjuntos discutidos são subconjuntos de um conjunto fixo maior.
+
+\begin{definition}
+\index{conjunto universo}\index{universo}
+Um \emph{conjunto universo} (ou simplesmente \emph{universo}),
+denotado por $U$, é o conjunto que contém todos os elementos da discussão aplicável.
+\end{definition}
+
+Por exemplo, em uma disciplina em uma universidade, precisamos ter controle de
+diversos conjuntos de alunos, como aqueles que foram aprovados, os que ficaram
+de recuperação ou os que precisam de ajuda em um determinado tópico. Mas todos
+esses conjuntos têm em comum a propriedade que seus elementos são todos alunos
+da disciplina, que é o conjunto universo em questão. Com isso em mente, podemos
+definir a operação de complementar.
+
+\begin{definition}
+\index{complementar}
+Dados conjuntos $U$ e $A \subseteq U$, o \emph{complementar} de $A$, denotado
+por $A^c$ (ou $\overline{A}$), é o conjunto de todos os elementos de $U$ que não
+pertencem a $A$, i.e., 
+$$
+A^c = U \setminus A = \{x \in U : x \notin A\}.
+$$
+\end{definition}
+
+
+As operações de união, interseção e complementar interagem entre si de maneiras
+muito bem comportadas. Duas relações importantes da teoria de conjuntos mostram
+como o complementar se distribui invertendo as operações de união e interseção.
+
+\begin{thm}
+\label{thm:demorgan}
+Sejam $A$ e $B$ subconjuntos de um conjunto $U$. Então:
+\begin{enumerate}
+\item $(A \cup B)^c = A^c \cap B^c$;
+\item $(A \cap B)^c = A^c \cup B^c$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Provaremos aqui somente a primeira igualdade e deixamos a demonstração da
+segunda igualdade, que segue um raciocínio análogo, como exercício. Para mostrar
+que $(A \cup B)^c = A^c \cap B^c$, mostraremos a inclusão nos dois sentidos.
+
+Primeiro, mostraremos que $(A \cup B)^c \subseteq A^c \cap B^c$. Seja $x \in (A
+\cup B)^c$. Por definição de conjunto complementar, temos que $x \notin A \cup
+B$. Consequentemente, $x$ não pode pertencer a $A$ e também não pode pertencer a
+$B$ (pois se pertencesse a qualquer um dos dois, ele estaria na união $A \cup
+B$). Logo, $x \notin A$ e $x \notin B$. Isso implica diretamente que $x \in A^c$
+e $x \in B^c$. Pela definição de interseção, concluímos que $x \in A^c \cap
+B^c$.
+
+Agora, mostraremos que $A^c \cap B^c \subseteq (A \cup B)^c$. Seja $x \in A^c
+\cap B^c$. Isso significa que $x \in A^c$ e $x \in B^c$, ou seja, $x \notin A$ e
+$x \notin B$. Como $x$ não pertence a nenhum dos dois conjuntos, ele certamente
+não pertence à união deles. Logo, $x \notin A \cup B$, o que por sua vez
+significa que $x \in (A \cup B)^c$.
+
+Como provamos a inclusão em ambos os sentidos, concluímos que os conjuntos $(A \cup B)^c$ e $A^c \cap B^c$ são iguais.
+\end{proof}
+
+
+Outra operação extremamente útil, com aplicações diretas na Ciência da Computação (por sua forte relação com o operador lógico XOR), é a diferença simétrica.
+
+\begin{definition}
+\index{diferença simétrica}
+A \emph{diferença simétrica} entre dois conjuntos $A$ e $B$, denotada por $A
+\Delta B$, é o conjunto de elementos que pertencem a $A$ ou a $B$, mas não a
+ambos, i.e.,
+$$
+A \Delta B = (A \setminus B) \cup (B \setminus A).
+$$
+\end{definition}
+\begin{remark}
+É um excelente exercício de fixação verificar que a diferença simétrica também pode ser expressa de uma segunda forma: $A \Delta B = (A \cup B) \setminus (A \cap B)$.
+\end{remark}
+
+
+Uma última operação que descrevemos neste capítulo é a operação de produto
+cartesiano, que é uma operação entre conjuntos que, dados conjuntos $A$ e $B$,
+gera um novo conjunto $A \times B$ que é formado por todos os pares ordenados
+$(a, b)$ em que $a \in A$ e $b \in B$. 
+
+\begin{definition}
+\index{produto cartesiano}
+Dados dois conjuntos $A$ e $B$, o \emph{produto cartesiano} de $A$ e $B$, denotado por $A \times B$, é o conjunto formado por todos os pares ordenados $(a, b)$ em que o primeiro elemento $a$ pertence a $A$ e o segundo elemento $b$ pertence a $B$. Formalmente, $A \times B = \{(a, b) \mid a \in A \text{ e } b \in B\}$.
+\end{definition}
+
+\begin{remark}
+Diferente de um conjunto $\{a, b\}$, a ordem dos elementos importa fundamentalmente em um par ordenado. Ou seja, se $a \neq b$, então o par $(a, b)$ é estritamente diferente do par $(b, a)$.
+\end{remark}
+
+%Mota: TODO: Colocar mais conteúdo sobre produto cartesiano.
+
+
+\chapter{Princípio da Casa dos Pombos}
+\label{chap:pombos}
+
+Apresentamos aqui um princípio simples, mas fundamental na matemática. Mesmo com
+pouquíssima informação sobre um problema, muitas vezes somos capazes de obter
+informações importantes para a resolução do problema. Uma das ferramentas que
+nos permitem obter informações valiosas é o \emph{Princípio da Casa dos Pombos}
+(ou \emph{Princípio das Gavetas de Dirichlet}).
+
+A intuição por trás desse princípio é muito simples: se existem mais pombos que
+casas de pombos e todos os pombos entrarem em alguma casa, então uma casa
+obrigatoriamente terá mais de um pombo. Podemos escrever esse princípio de
+forma mais precisa como no resultado a seguir, que futuramente enunciaremos de
+forma mais precisa com funções.
+
+\begin{thm}[Princípio da Casa dos Pombos]
+\label{thm:casa_dos_pombos}
+Sejam $n$ e $k$ inteiros positivos. Se $n$ pombos são distribuídos em $k$
+caixas então vale o seguinte:
+\begin{itemize}
+  \item[(i)] Se $n > k$, então pelo menos uma caixa tem mais de um pombo;
+  \item[(ii)]Se $n < k$, então pelo menos uma caixa está vazia.
+\end{itemize}
+\end{thm}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=1.0, thick, font=\small]
+        % Boxes
+        \foreach \x in {0, 2.5, 5} {
+            \draw (\x, 0) rectangle (\x+2, 1.5);
+            \node at (\x+1, -0.4) {Caixa \pgfmathparse{int(\x/2.5 + 1)}\pgfmathresult};
+        }
+        
+        % Pigeons (dots)
+        % Caixa 1: 2 pombos (Destaque)
+        \filldraw[violet!80!black] (0.5, 0.75) circle (3pt);
+        \filldraw[violet!80!black] (1.5, 0.75) circle (3pt);
+        
+        % Caixa 2: 1 pombo
+        \filldraw[violet!30!black] (3.5, 0.75) circle (2.5pt);
+        
+        % Caixa 3: 1 pombo
+        \filldraw[violet!30!black] (6., 0.75) circle (2.5pt);
+        
+        % Destaque na Caixa 1
+        \draw[violet!80!black, ultra thick, rounded corners] (-0.15, -0.15) rectangle (2.15, 1.65);
+        \node[violet!80!black, above] at (1, 1.7) {};
+
+         % Legend
+        \node[anchor=north] at (3.5, -1.0) {
+          \begin{minipage}{10cm}
+            \begin{tcolorbox}[colback=violet!5, colframe=violet!80!black, halign=left]
+              \textbf{Pombos ($n$):} 4\\
+              \textbf{Casas ($k$):} 3\\
+              \textbf{Conclusão:} pelo menos $1$ caixa com $2$ pombos.
+            \end{tcolorbox}
+          \end{minipage}
+        };
+    \end{tikzpicture}
+    \caption{Visualização do Princípio da Casa dos Pombos para $n=4$ e $k=3$.}
+    \label{fig:pombo_dots}
+\end{figure}
+
+
+\begin{proof}[Prova do Teorema~\ref{thm:casa_dos_pombos}]
+Você perceberá que uma demonstração por contradição é ideal para esse resultado.
+Sejam $k_1,\dots,k_k$ as quantidades de pombos nas $k$ casas. 
+
+Comecemos provando (i). Seja $n > k$ e suponha por contradição que não existe
+nenhuma caixa com mais de um objeto. Então temos que 
+\begin{equation}
+\label{eq:pombo1}
+\sum_{i=1}^k k_i \leq \sum_{i=1} 1 = k < n.
+\end{equation}
+Por outro lado, como todos os pombos entram em alguma casa, temos que 
+\begin{equation}
+\label{eq:pombo2}
+\sum_{i=1}^k k_i = n,
+\end{equation}
+Combinando~\eqref{eq:pombo1} e~\eqref{eq:pombo2}, obtemos
+\begin{equation*}
+n = \sum_{i=1}^k k_i < n,
+\end{equation*}
+uma contradição.
+
+Para provar~(ii), seja $n < k$ e suponha por contradição que não existe nenhuma
+caixa vazia. Assim, utilizando~\eqref{eq:pombo2}, temos que $n = \sum_{i=1}^k
+k_i \geq k > n$, uma contradição.
+\end{proof}
+
+Se estivermos atentos, perceberemos que a conclusão (i) do
+Teorema~\ref{thm:casa_dos_pombos} na verdade é mais forte. Conseguimos muitas
+vezes garantir que em uma caixa temos não somente 2 objetos, mas vários. Para
+podermos descrever perfeitamente essa versão, precisamos definir dois conceitos
+simples, mas fundamentais: o \emph{piso} e \emph{teto} de um número real.
+\begin{definition}
+\index{piso}
+\index{teto}
+Dado $x\in \mathbb{R}$, definimos o \emph{teto} e o \emph{piso} de $x$,
+denotados respectivamente por $\lceil x \rceil$ e $\lfloor x \rfloor$, como
+\begin{equation*}
+\lceil x \rceil = \min \{n \in \mathbb{Z} \mid n \geq x \};
+\end{equation*}
+\begin{equation*}
+\lfloor x \rfloor = \max \{n \in \mathbb{Z} \mid n \leq x \}.
+\end{equation*}
+\end{definition}
+
+Com essas definições em mãos, podemos perceber que na verdade, o Princípio da
+Casa dos Pombos pode ser enunciado da seguinte forma, que conclui algo mais
+forte que o Teorema~\ref{thm:casa_dos_pombos} (veja a Figura~\ref{fig:pomboforte}).
+\begin{thm}[Versão mais forte do Princípio da Casa dos Pombos]
+\label{thm:casa_dos_pombos_forte}
+Sejam $n$ e $k$ inteiros positivos. Se $n$ objetos são distribuídos em $k$
+caixas então 
+\begin{itemize}
+  \item[(i)] pelo menos uma caixa tem pelo menos $\lceil n/k \rceil$ objetos;
+  \item[(ii)]pelo menos uma caixa tem no máximo $\lfloor n/k \rfloor$ objetos.
+\end{itemize}
+\end{thm}
+Experimente provar esse resultado.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=0.85, thick, font=\small]
+        % Boxes
+        \foreach \x in {0, 2.5, 5, 7.5, 10} {
+            \draw (\x, 0) rectangle (\x+2, 1.5);
+            \node at (\x+1, -0.4) {Caixa \pgfmathparse{int(\x/2.5 + 1)}\pgfmathresult};
+        }
+        
+        % Pigeons (dots)
+        % Caixa 1: 4 pombos (Destaque)
+        \filldraw[violet!80!black] (0.5, 0.4) circle (3pt);
+        \filldraw[violet!80!black] (1.5, 0.4) circle (3pt);
+        \filldraw[violet!80!black] (0.5, 1.1) circle (3pt);
+        \filldraw[violet!80!black] (1.5, 1.1) circle (3pt);
+        
+        % Caixa 2: 3 pombos
+        \filldraw[violet!30!black] (3.0, 0.4) circle (2.5pt);
+        \filldraw[violet!30!black] (4.0, 0.4) circle (2.5pt);
+        \filldraw[violet!30!black] (3.5, 1.1) circle (2.5pt);
+        
+        % Caixa 3: 3 pombos
+        \filldraw[violet!30!black] (5.5, 0.4) circle (2.5pt);
+        \filldraw[violet!30!black] (6.5, 0.4) circle (2.5pt);
+        \filldraw[violet!30!black] (6.0, 1.1) circle (2.5pt);
+
+        % Caixa 4: 3 pombos
+        \filldraw[violet!30!black] (8.0, 0.4) circle (2.5pt);
+        \filldraw[violet!30!black] (9.0, 0.4) circle (2.5pt);
+        \filldraw[violet!30!black] (8.5, 1.1) circle (2.5pt);
+
+        % Caixa 5: 3 pombos
+        \filldraw[violet!30!black] (10.5, 0.4) circle (2.5pt);
+        \filldraw[violet!30!black] (11.5, 0.4) circle (2.5pt);
+        \filldraw[violet!30!black] (11.0, 1.1) circle (2.5pt);
+        
+        % Destaque na Caixa 1
+        \draw[violet!80!black, ultra thick, rounded corners] (-0.15, -0.15) rectangle (2.15, 1.65);
+        \node[violet!80!black, above] at (1, 1.7) {};
+
+        % Legend
+        \node[anchor=north] at (6, -1.0) {
+          \begin{minipage}{10cm}
+            \begin{tcolorbox}[colback=violet!5, colframe=violet!80!black, halign=left]
+              \textbf{Pombos ($n$):} 16\\
+              \textbf{Casas ($k$):} 5\\
+              \textbf{Conclusão:} pelo menos $1$ caixa com $\geq \lceil 16/5 \rceil = 4$.
+            \end{tcolorbox}
+          \end{minipage}
+        };
+    \end{tikzpicture}
+    \caption{Visualização da versão forte do Princípio da Casa dos Pombos para $n=16$ e $k=5$.}
+    \label{fig:pomboforte}
+\end{figure}
+
+\section{Pisos e tetos}
+
+Aproveitamos o momento para discutirmos um pouco mais a fundo os conceitos de
+teto e piso de um número real. Lembre que para qualquer número real $x$, o
+\emph{piso} de $x$, denotado por $\lfloor x \rfloor$, é o maior inteiro menor ou
+igual a $x$. De forma análoga, o \emph{teto} de $x$, denotado por $\lceil x
+\rceil$, é o menor inteiro maior ou igual a $x$. Na Figura~\ref{fig:piso_teto} temos
+uma ilustração desses conceitos.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=2.5, thick]
+        % Number line
+        \draw[->] (-0.5,0) -- (4.5,0) node[right] {$\mathbb{R}$};
+        \foreach \x in {0,1,2,3,4} {
+            \draw (\x, 0.05) -- (\x, -0.05) node[below=2pt] {\small $\x$};
+        }
+        
+        % Ponto x
+        \def\pVal{2.3}
+        \filldraw[violet!80!black] (\pVal, 0) circle (1.2pt);
+        \node[violet!80!black, below] (xlabel) at (\pVal, -0.4) {\small $x = 2,3$};
+        \draw[->, >=stealth, violet!80!black, thin] (xlabel) -- (\pVal, -0.1);
+        
+        % Piso (Floor): arco para a esquerda (por cima do eixo)
+        \draw[->, >=stealth, red!70!black] (\pVal, 0.1) to[bend right=45] node[above=1pt] {} (2, 0.1);
+        
+        % Teto (Ceiling): arco para a direita (por cima do eixo)
+        \draw[->, >=stealth, blue!70!black] (\pVal, 0.1) to[bend left=45]
+        node[above=1pt] {} (3, 0.1);
+        
+        \node[above=1pt, red] at (2, 0.2) {\small $\lfloor x \rfloor = 2$};
+        \node[above=1pt, blue] at (3, 0.2) {\small $\lceil x \rceil=3$};
+    \end{tikzpicture}
+   
+    \begin{tikzpicture}[scale=2.5, thick]
+        % Number line
+        \draw[->] (-3.5,0) -- (1.5,0) node[right] {$\mathbb{R}$};
+        \foreach \x in {-3,-2,-1,0,1} {
+            \draw (\x, 0.05) -- (\x, -0.05) node[below=2pt] {\small $\x$};
+        }
+        
+        % Ponto x
+        \def\pVal{-2.3}
+        \filldraw[violet!80!black] (\pVal, 0) circle (1.2pt);
+        \node[violet!80!black, below] (xlabel) at (\pVal, -0.4) {\small $x = -2,3$};
+        \draw[->, >=stealth, violet!80!black, thin] (xlabel) -- (\pVal, -0.1);
+        
+        % Piso (Floor): arco para a esquerda (por cima do eixo)
+        \draw[->, >=stealth, red!70!black] (\pVal, 0.1) to[bend right=45] node[above=1pt] {} (-3, 0.1);
+        
+        % Teto (Ceiling): arco para a direita (por cima do eixo)
+        \draw[->, >=stealth, blue!70!black] (\pVal, 0.1) to[bend left=45]
+        node[above=1pt] {} (-2.0, 0.1);
+
+        \node[above=1pt, blue] at (-1.8, 0.2) {\small $\lceil x \rceil = -2$};
+        \node[above=1pt, red] at (-3, 0.2) {\small $\lfloor x \rfloor=-3$};
+    \end{tikzpicture}
+    \caption{Visualização geométrica de piso e teto para um número real.}
+    \label{fig:piso_teto_reta}
+\end{figure}
+
+\begin{example}
+  Alguns exemplos simples para ilustrar como essas funções se comportam com
+  números positivos, negativos e inteiros. Cuidado para não se confundir com o
+  piso de números negativos.
+  \begin{itemize}
+    \item \textbf{Pisos:} $\lfloor 1,3 \rfloor = 1$, \quad $\lfloor 2,57 \rfloor = 2$, \quad $\lfloor -2,32 \rfloor = -3$, \quad $\lfloor 4 \rfloor = 4$.
+    \item \textbf{Tetos:} $\lceil 2,3 \rceil = 3$, \quad $\lceil 0,57 \rceil = 1$, \quad $\lceil -1,87 \rceil = -1$, \quad $\lceil 4 \rceil = 4$.
+  \end{itemize}
+\end{example}
+
+Definimos também a \textbf{parte fracionária} de um número real positivo $x$
+como a diferença entre o número e seu piso:
+\begin{equation*}
+    \{x\} = x - \lfloor x \rfloor.
+\end{equation*}
+Por exemplo, $\{\pi\} = \pi - 3 \approx 0,14159\dots$. Observe que, por
+definição, $0 \leq \{x\} < 1$ para todo $x \in \mathbb{R}$.
+
+\subsection{Propriedades Fundamentais}
+
+Realizar operações com pisos e tetos não envolvem grande dificuldade, mas é
+preciso ter atenção com alguns detalhes. Por exemplo, $\lfloor x+y \rfloor$ não
+é necessariamente igual a $\lfloor x \rfloor + \lfloor y \rfloor$. Uma
+propriedade evidente é que $x\in \mathbb{Z}$ se e somente se $\lfloor x \rfloor
+= x$, que ocorre se e somente se $\lceil x \rceil = x$. Apresentamos a seguir
+algumas outras propriedades úteis para manipular expressões que envolvem pisos e
+tetos.
+
+\begin{prop}
+\label{prop:piso_teto_fundamentais}
+Sejam $x \in \mathbb{R}$ e $n \in \mathbb{Z}$. Então, valem as seguintes afirmações:
+\begin{enumerate}
+    \item[(a)] $\lfloor x \rfloor = n \leftrightarrow n \leq x < n+1$;
+    \item[(b)] $\lceil x \rceil = n \leftrightarrow n-1 < x \leq n$;
+    \item[(c)] $\lceil x \rceil = -\lfloor -x \rfloor$;
+    \item[(d)] $\lfloor x \rfloor = -\lceil -x \rceil$;
+    \item[(e)] $x-1 < \lfloor x \rfloor \leq x \leq \lceil x \rceil < x+1$;
+    \item[(f)] $x < n \leftrightarrow \lfloor x \rfloor < n$ (equivalentemente, $x \geq n \leftrightarrow \lfloor x \rfloor \geq n$);
+    \item[(g)] $x > n \leftrightarrow \lceil x \rceil > n$ (equivalentemente, $x \leq n \leftrightarrow \lceil x \rceil \leq n$).
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Apresentamos aqui as demonstrações apenas de algumas dessas propriedades. As
+demais seguem argumentos análogos e são deixadas como exercício para você fixar
+esses conceitos. Sejam $n \in \mathbb{Z}$ e $x \in \mathbb{R}$.
+\begin{itemize}
+    \item \textbf{Prova de (a):} Se $\lfloor x \rfloor = n$, então temos que $x
+    \geq \lfloor x \rfloor = n$. Por outro lado, se $x \geq n + 1 = \lfloor x
+    \rfloor + 1$, então $\lfloor x \rfloor  \leq x - 1$, o que contradiz o fato
+    de $\lfloor x \rfloor$ ser o maior inteiro menor que $x$. Assim, provamos
+    que $\lfloor x \rfloor = n$ implica $n \leq x < n+1$. 
+    
+    Considere agora $n \leq x < n+1$ e suponha por contradição que $\lfloor x
+    \rfloor \neq n$. Como $x \geq n$, temos então que $\lfloor x \rfloor \geq n
+    + 1$. Mas assim temos que $ x \geq \lfloor x \rfloor \geq n+1$, o que
+    contradiz o fato de $x < n+1$. Logo, concluímos que $\lfloor x \rfloor = n$.
+   
+    \item \textbf{Prova de (c):}  Pela propriedade (a), isso significa que
+    $\lfloor -x \rfloor \leq -x < \lfloor -x \rfloor + 1$, que é o mesmo que
+    $-\lfloor -x \rfloor - 1 < x \leq -\lfloor -x \rfloor$. Mas note que, pela
+    propriedade (b) aplicada com $n = -\lfloor -x \rfloor$, temos $\lceil x \rceil = n = -\lfloor -x \rfloor$
+    \item \textbf{Prova de (g):}Comecemos notando que $\lfloor x \rfloor < x <
+    n$. Assim, resta mostrarmos que se $\lfloor x \rfloor < n$, então $x < n$.
+    Suponha que $\lfloor x \rfloor < n$. Como $\lfloor x \rfloor$ e $n$ são
+    inteiros, temos que $\lfloor x \rfloor \leq n-1$. Utilizando a propriedade
+    (e), sabemos que $x < \lfloor x \rfloor + 1 \leq (n-1) + 1 = n$, como
+    queríamos.
+\end{itemize}
+\end{proof}
+
+As propriedades (g) e (h) da Proposição~\ref{prop:piso_teto_fundamentais} são
+particularmente importantes, pois permitem ``remover'' ou ``inserir'' os
+símbolos de piso e teto em desigualdades (desde que o limite da desigualdade
+seja um número inteiro). Pensando em como manipular expressões algébricas com
+sucesso, vale a pena apresentarmos a seguinte proposição, que nos permite
+``retirar'' um inteiro de dentro das funções piso e teto.
+
+\begin{prop}
+\label{prop:piso_teto_translacao}
+Sejam $x, y \in \mathbb{R}$ e $n \in \mathbb{Z}$. Então:
+\begin{enumerate}
+    \item[(a)] $\lfloor x + n \rfloor = \lfloor x \rfloor + n$;
+    \item[(b)] $\lceil x + n \rceil = \lceil x \rceil + n$;
+    \item[(c)] $\lfloor x \rfloor + \lfloor y \rfloor \leq \lfloor x + y \rfloor \leq \lfloor x \rfloor + \lfloor y \rfloor + 1$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Provaremos apenas as propriedades (a) e (c), já que a propriedade (b) segue um
+raciocínio inteiramente análogo ao utilizado em (a).
+\begin{itemize}
+    \item \textbf{Prova de (a):} Seja $m = \lfloor x \rfloor$. Pela
+    Proposição~\ref{prop:piso_teto_fundamentais} (e), temos que $m \leq x < m+1$.
+    Portanto, obtemos
+    \begin{align*}
+    m+n \leq x+n < m+n+1.
+    \end{align*}
+    Como $m$ e $n$ são inteiros, sabemos que $m+n$ e $m+n+1$ também são
+    inteiros. Mas assim, como $\lfloor x+n \rfloor$ é inteiro, obrigatoriamente
+    temos que $\lfloor x+n \rfloor = m+n = \lfloor x \rfloor + n$.
+
+    \item \textbf{Prova de (c):} Sejam $m = \lfloor x \rfloor$ e $n = \lfloor y
+    \rfloor$. Pela Proposição~\ref{prop:piso_teto_fundamentais} (e), temos que $m
+    \leq x < m+1$ e $n \leq y < n+1$. Portanto, obtemos
+    \begin{align*}
+    m+n \leq x+y < m+n+2.
+    \end{align*}
+    Como $m$ e $n$ são inteiros, sabemos que $m+n$ e $m+n+2$ também são inteiros.
+    Como $\lfloor x+y \rfloor$ é o maior inteiro menor ou igual a $x+y$,
+    obrigatoriamente temos que $m+n \leq \lfloor x+y \rfloor \leq m+n+1$, ou seja,
+    $\lfloor x \rfloor + \lfloor y \rfloor \leq \lfloor x+y \rfloor \leq \lfloor x \rfloor + \lfloor y \rfloor + 1$.
+\end{itemize}
+\end{proof}
+
+Apresentamos agora um exemplo em que conseguimos trabalhar com algumas
+propriedades de pisos e tetos para resolver o problema.
+
+\begin{thm}
+  Para todo número real não negativo $x$, vale a igualdade:
+  \begin{equation*}
+      \left\lfloor \sqrt{\lfloor x \rfloor} \right\rfloor = \left\lfloor \sqrt{x} \right\rfloor.
+  \end{equation*}
+\end{thm}
+
+\begin{proof}
+  Seja $m = \big\lfloor \sqrt{\lfloor x \rfloor} \big\rfloor$. Pela Proposição
+  \ref{prop:piso_teto_fundamentais} (a), temos que
+  \begin{equation}
+      \label{eq:piso_root1}
+      m \leq \sqrt{\lfloor x \rfloor} < m+1.
+  \end{equation}
+  Como ambos os lados são não negativos, podemos elevar ao quadrado mantendo a desigualdade:
+  \begin{equation}
+      \label{eq:piso_root2}
+      m^2 \leq \lfloor x \rfloor < (m+1)^2.
+  \end{equation}
+  Agora, note que $m^2$ e $(m+1)^2$ são inteiros. Como $\lfloor x \rfloor \geq
+  m^2$ e $\lfloor x \rfloor < (m+1)^2$, podemos utilizar os items (f) e (g) da
+  Proposição~\ref{prop:piso_teto_fundamentais}, para concluir que
+  \begin{equation*}
+      m^2 \leq x < (m+1)^2.
+  \end{equation*}
+  Ao extrairmos a raiz quadrada dos dois lados da desigualdade acima, obtemos:
+  \begin{equation*}
+      m \leq \sqrt{x} < m+1.
+  \end{equation*}
+  Pela Proposição~\ref{prop:piso_teto_fundamentais} (a), temos que 
+  \begin{equation*}
+    \lfloor \sqrt{x} \rfloor = m = \left\lfloor \sqrt{\lfloor x \rfloor} \right\rfloor,
+  \end{equation*}
+  obtendo a igualdade desejada.
+\end{proof}
+
+
+\section{Aplicações do Princípio da Casa dos Pombos}
+
+Vamos explorar alguns exemplos simples, do cotidiano, bem como alguns exemplos
+matemáticos abstratos, para entendermos bem como aplicar o Princípio da Casa dos
+Pombos. No início, pode não ser imediato como associar caixas e pombos a
+estruturas de nosso problema. Mas rapidamente nossa mente estará acostumada com
+problemas desse tipo e essa associação será feita tranquilamente.
+Comecemos com um exemplo bem simples.
+
+A partir de agora, iremos nos referir a um resultado simples por "Afirmação".
+\begin{fact}
+\label{ex:cabelos}
+Em uma grande metrópole como São Paulo, existem pelo menos duas pessoas com \emph{exatamente} o mesmo número de fios de cabelo na cabeça.
+\end{fact}
+\begin{proof}
+Para aplicar o princípio, precisamos identificar quem são os pombos e quem são as casas em nossa modelagem do problema.
+\begin{itemize}
+    \item \textbf{As Casas:} A biologia nos diz que o número máximo de fios de cabelo na cabeça de um ser humano certamente não passa de $199.999$. Podemos considerar que os números possíveis de fios de cabelo (de $0$ até $199.999$) representam as nossas ``casas'', totalizando $k = 200.000$ casas.
+    \item \textbf{Os Pombos:} A população da cidade de São Paulo tem mais de 11
+    milhões e 300 mil habitantes. Nossos ``pombos'' são os habitantes, logo, $n
+    > 11.300.000$.
+\end{itemize}
+Como o número de habitantes ($n$) é imensamente maior que o número de
+quantidades possíveis de fios de cabelo ($k$), o Princípio da Casa dos Pombos
+não deixa margem para dúvidas: existem duas pessoas com o mesmo número de fios
+de cabelo.
+\end{proof}
+
+Uma vez que aprendemos a versão mais forte do Princípio da Casa dos Pombos
+(Teorema~\ref{thm:casa_dos_pombos_forte}), já conseguimos imaginar que na
+verdade mais que 2 pessoas devem ter a mesma quantidade de fios de cabelo. De
+fato, pelo Teorema~\ref{thm:casa_dos_pombos_forte} (item (i)), pelo menos uma
+caixa tem pelo menos $\lceil n/k \rceil$ objetos, que em nosso caso implica
+\begin{equation*}
+\lceil 11.300.000/200.000 \rceil = \lceil 56,5 \rceil = 57
+\end{equation*}
+pessoas com a mesma quantidade de fios de cabelo.
+\begin{remark} 
+Após provar um resultado, devemos sempre nos questionar se a conclusão obtida é
+a mais forte possível. No exemplo anterior, concluímos corretamente que existem
+pelo menos 2 pessoas com a mesma quantidade de fios de cabelo. Mas essa
+conclusão não é a mais forte possível, pois como verificamos, na verdade existem
+pelo menos 57 pessoas com a mesma quantidade de fios de cabelo.
+\end{remark}
+
+
+O exemplo a seguir ilustra como o Princípio da Casa dos Pombos nos ajuda a encontrar garantias em problemas de contagem, eliminando qualquer dependência do acaso.
+
+\begin{fact}
+Sejam $k$, $\ell$, e $m$ inteiros positivos. Na gaveta de um quarto totalmente
+escuro há $k$ meias pretas, $\ell$ meias brancas e $m$ meias azuis (todas soltas
+e misturadas). O número mínimo de meias que devemos retirar para formar um par
+da mesma cor é~$4$.
+\end{fact}
+\begin{proof}
+A intuição inicial poderia sugerir o cálculo de proporções ou analisar a sorte,
+mas basta utilizar o Princípio da Casa dos Pombos.
+\begin{itemize}
+    \item \textbf{As Casas:} As cores disponíveis definem nossas restrições: preto, branco e azul. Temos $m = 3$ casas.
+    \item \textbf{Os Pombos:} As meias que você tira da gaveta. Queremos saber
+    quantos pombos ($n$ meias) precisamos retirar para garantir que $2$ pombos
+    (meias) estejam na mesma casa (tenham a mesma cor).
+\end{itemize}
+Se você retirar $3$ meias (pombos), o pior cenário possível é ter o maior azar do mundo e retirar exatamente uma meia de cada cor, preenchendo as $3$ casas. Mas, ao retirar a quarta meia ($n=4$), passamos a ter $4$ pombos para $3$ casas. Obrigatoriamente, pelo Teorema~\ref{thm:casa_dos_pombos}, essa quarta meia terá que combinar com a cor de uma das três meias retiradas anteriormente. Logo, a resposta para garantir um par é $4$.
+\end{proof}
+
+Podemos também aplicar o Princípio da Casa dos Pombos em problemas de geometria,
+como veremos a seguir. 
+
+\begin{fact}
+Seja $Q$ um quadrado de lado $2$. Se $5$ pontos são colocados em qualquer lugar
+dentro ou na borda de $Q$, então sempre haverá pelo menos dois pontos
+cuja distância geométrica entre eles seja no máximo $\sqrt{2}$.
+\end{fact}
+\begin{proof}
+Divida o quadrado $Q$ de lado $2$ em quatro quadrados menores e congruentes, de
+lado $1$, como na Figura~\ref{fig:quadrado}. Estas serão as nossas $m = 4$
+casas. Temos $n = 5$ pontos (nossos pombos) que foram distribuídos dentro de
+$Q$. 
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=1.5, thick]
+        % Quadrado maior
+        \draw[very thick] (0,0) rectangle (2,2);
+        
+        % Subdivisões
+        \draw[dashed, very thick] (1,0) -- (1,2);
+        \draw[dashed, very thick] (0,1) -- (2,1);
+        
+        % Dimensões
+        \draw[<->, thin] (0, -0.3) -- (1, -0.3) node[midway, below] {$1$};
+        \draw[<->, thin] (1, -0.3) -- (2, -0.3) node[midway, below] {$1$};
+        \draw[<->, thin] (-0.3, 0) -- (-0.3, 1) node[midway, left] {$1$};
+        \draw[<->, thin] (-0.3, 1) -- (-0.3, 2) node[midway, left] {$1$};
+        
+        % Pontos (pombos)
+        \filldraw[violet!80!black] (0.0, 0.0) circle (1.7pt);
+        \filldraw[violet!80!black] (1.0, 1.0) circle (1.7pt);
+        \filldraw[violet!80!black] (1.6, 0.2) circle (1.7pt);
+        \filldraw[violet!80!black] (0.5, 1.7) circle (1.7pt);
+        \filldraw[violet!80!black] (1.8, 1.5) circle (1.7pt);
+        
+        % Destaque da distância
+        \draw[blue, thick] (0.0, 0.0) -- (1.0,1.0);
+    \end{tikzpicture}
+    \caption{Quadrado de lado $2$ subdividido em quatro quadrados de lado $1$.}
+    \label{fig:quadrado}
+\end{figure}
+
+Como $n > m$, o princípio garante que pelo menos um desses $4$ quadrados menores
+deverá conter dois ou mais pontos em seu interior (ou fronteira). Agora,
+avaliemos a geometria dessa região restrita: qual é a distância máxima possível
+entre dois pontos confinados em um mesmo quadrado de lado $1$? 
+
+Pelo Teorema de Pitágoras (Teorema~\ref{thm:pitagoras}), a maior distância
+ocorre quando os pontos habitam vértices opostos, correspondendo à medida da
+diagonal do quadrado menor, que é $\sqrt{1^2 + 1^2} = \sqrt{2}$. Portanto, a
+distância entre os dois pontos confinados nesse quadrado menor é no máximo
+$\sqrt{2}$.
+\end{proof}
+
+
+O exemplo a seguir ilustra uma estratégia que faz uso da interseção
+de conjuntos, juntamente com o Princípio da Casa dos Pombos, para provar um
+resultado numérico sobre pares de inteiros. Essa é uma ideia simples e
+interessante, que é útil em outros contextos.
+
+\begin{fact}
+\label{fact:soma_pares}
+Em qualquer conjunto de $n+1$ inteiros distintos em $[2n] = \{1, 2, \dots,
+2n\}$, existem dois números cuja soma é $2n+1$.
+\end{fact}
+\begin{proof}
+Seja $A \subseteq [2n]$ um conjunto com $n+1$ elementos. Queremos provar que
+existem dois elementos distintos $x, y \in A$ tais que $x + y = 2n+1$.
+
+Vamos construir um novo conjunto $B$ formado pela diferença entre $2n+1$ e os elementos de $A$:
+\begin{equation*}
+ B = \{ 2n+1 - a : a \in A \}. 
+\end{equation*}
+
+Note que, como todo elemento de $A$ pertence a $[2n]$, temos $1 \le a \le 2n$ e,
+portanto, $1 \le 2n+1-a \le 2n$. Logo, os elementos de $B$ também pertencem
+ao mesmo universo, ou seja, $B \subseteq [2n]$.
+Além disso, cada elemento de $A$ gera exatamente um elemento em $B$. Logo, temos
+que $|B| = |A| = n+1$. Portanto,
+\begin{equation*}
+  |A| + |B| = (n+1) + (n+1) = 2n + 2 > 2n = |[2n]|.
+\end{equation*}
+Assim, sabemos (pelo Princípio da Casa dos Pombos) que $A \cap B \neq
+\emptyset$, de modo que existe pelo menos um elemento $k \in A \cap B$.
+
+Como $k \in B$, sabemos que $k = 2n+1 - a$ para algum $a \in A$ (pela definição
+do conjunto $B$), de onde concluímos que
+\begin{equation}
+  \label{eq:somaconj}
+    a + k = 2n+1.
+\end{equation}
+Por outro lado, como $a$ e $k$ são elementos de $A$, encontramos dois elementos do nosso conjunto original cuja soma resulta em $2n+1$. 
+
+Resta garantir que $a \neq k$. Mas se tivéssemos $a = k$, então $a + k$ é par,
+contradizendo~\eqref{eq:somaconj}. Portanto, $a \neq k$ e assim concluímos que
+sempre haverá pelo menos dois números distintos escolhidos cuja soma totaliza
+$2n+1$.
+\end{proof}
+
+
+Finalizamos este capítulo discutindo \emph{conjuntos livres de soma}, em que
+utilizamos $[n]$ para denotar o conjunto $\{1,2,\dots,n\}$. 
+\begin{definition}
+\index{conjunto livre de soma}
+Um conjunto $A \subseteq [n]$ é \emph{livre de soma} se $x + y \notin
+A$ para quaisquer $x, y \in A$.
+\end{definition}
+
+Por exemplo, o conjunto $C=\{1,3,7\}$ é livre de soma, pois a soma de quaisquer
+dois elementos de $C$ resulta em um elemento que não está em $C$. De fato, o
+conjunto $S = \{1+1, 1+3, 1+7, 3+3, 3+7, 7+7\} = \{2,4,6,8,10,14\}$ não contém
+nenhum elemento de $C$. Mas será que é possível encontrar um conjunto livre de
+soma $A\subseteq[n]$ com mais elementos? 
+
+Sabemos que a soma de quaisquer dois ímpares é um número par. Assim, o conjunto
+de todos números ímpares em $[n]$ é livre de soma e tem $\lceil n/2 \rceil$
+elementos (tenha certeza que você está convencido desse fato). Mas a mesma
+pergunta que fizemos anteriormente persiste: é possível encontrar um conjunto
+livre de soma $A\subseteq[n]$, mas agora com mais do que $\lceil n/2 \rceil$
+elementos? Já está claro qual é a pergunta interessante: qual o \textbf{maior}
+tamanho possível para um conjunto livre de soma em $[n]$?
+
+Mas o conjunto que encontramos, dos ímpares, parece ser o maior possível. De
+fato, aqui nossa intuição está certa e demonstramos isso a seguir. Iremos nos
+inspirar na ideia que utilizamos na demonstração da Afirmação~\ref{fact:soma_pares}. 
+\begin{thm}
+Seja $n$ um inteiro positivo. Se $A \subseteq [n]$ é livre de soma, então $|A|
+\leq \lceil n/2 \rceil$.
+\end{thm}
+\begin{proof}
+Seja $A \subseteq [n]$ um conjunto livre de soma e suponha por contradição que $|A| > \lceil n/2 \rceil$. 
+Seja $m = \max \{ a : a \in A \}$ e defina o conjunto das diferenças em relação
+a $m$, excluindo a diferença $m-m=0$, pois queremos que esse conjunto tenha
+cardinalidade $|A|-1$:
+\begin{equation*}
+B = \big\{ m - a : a \in A \setminus \{m\} \big\}.
+\end{equation*}
+Note que, pela escolha de $m$, todos os elementos gerados em $B$ são
+estritamente maiores que $0$. Além disso, como o menor elemento possível de $A$
+é no mínimo $1$, o maior elemento de $B$ é estritamente menor que $m$. Como $A
+\subseteq [n]$, temos que $m \leq n$. Portanto, $B \subseteq [n]$. 
+Note também que, como mencionamos, $|B| = |A| - 1$. Portanto,
+\begin{equation*}
+|A| + |B| > 2 \left\lceil \frac{n}{2} \right\rceil \geq n+1 > n.
+\end{equation*}
+Pelo Princípio da Casa dos Pombos, sabemos então que existe $k \in [n]$ que
+pertence a $A$ e $B$. Como $k \in B$, temos pela construção de $B$ que $k = m
+- a$ para algum $a \in A$. Assim, como $a \in A$ e $k = m - a \in A$, temos que
+$a + k = m \in A$, contradizendo o fato de $A$ ser livre de soma. Portanto,
+concluímos que $|A| \leq \lceil n/2 \rceil$.
+\end{proof}
+\begin{remark}
+Em todos os exemplos que discutimos, o Princípio da Casa dos Pombos
+atua como uma ferramenta de \emph{garantia de existência}. Ele nos prova, sem
+qualquer sombra de dúvida, que algo \emph{deve} ocorrer. No entanto, isso
+\emph{não} significa que sabemos \emph{quais} são as estruturas que garantimos a
+existência. Por exemplo, no exemplo sobre pessoas e fios de cabelo, sabemos que
+existem pelo menos 56 pessoas com o mesmo número de fios de cabelo, mas não
+sabemos quais são essas pessoas. 
+\end{remark}
+
+
+
+
+
+
+%\chapter{Relações}
+%\chapter{Funções}
+
+%\chapter{Indução matemática}
+%\chapter{Relações de equivalência}
+%\chapter{Classes de equivalência e partições}
+%\chapter{Aritmética modular}
+%\chapter{Ordens e fechos}
+%\chapter{Sequências e subsequências}
+%\chapter{Conjuntos enumeráveis e não enumeráveis}
+
+
+
+
+
+
+
+
+\printindex
+\end{document}
+
+Essa é uma excelente estratégia pedagógica. Começar a ensinar Indução Matemática
+direto com fórmulas algébricas (como a soma dos $n$ primeiros números) costuma
+esconder a beleza do raciocínio lógico por trás de um muro de manipulação de
+equações.Quando os alunos entendem a estrutura da indução (o efeito dominó:
+provar que o primeiro cai, e provar que um dominó sempre derruba o próximo), a
+álgebra se torna apenas uma ferramenta, e não o conceito em si.Aqui estão três
+exercícios clássicos, estruturais e visuais, perfeitos para uma primeira aula,
+seguidos de um "paradoxo" para testar o que eles aprenderam:1. O Quebra-cabeça
+dos Trominós em L (O Teorema de Golomb)Este é, sem dúvida, o melhor exercício
+visual para ensinar o passo indutivo. Ele parece impossível no início, mas a
+indução o torna trivial.O Desafio: Imagine um tabuleiro de xadrez de dimensões
+$2^n \times 2^n$ (pode ser $2 \times 2$, $4 \times 4$, $8 \times 8$, etc.).
+Remova exatamente um quadrado qualquer desse tabuleiro (pode ser no canto, no
+meio, onde for). Você tem peças em formato de "L" (trominós), formadas por 3
+quadradinhos. Prove que é sempre possível cobrir todo o restante do tabuleiro
+com essas peças em "L", sem sobreposições.O Raciocínio Indutivo:Caso Base
+($n=1$): Um tabuleiro $2 \times 2$ com um buraco tem exatamente 3 quadrados
+sobrando no formato exato de um "L". Resolvido.Passo Indutivo: Pegue um
+tabuleiro $4 \times 4$ com um buraco. Divida-o em quatro quadrantes $2 \times
+2$. O buraco original estará em um desses quadrantes (que agora sabemos que pode
+ser resolvido pelo caso base). Os outros três quadrantes estão intactos. Se você
+colocar uma peça em "L" bem no centro do tabuleiro grande, cobrindo um
+quadradinho de cada um desses três quadrantes intactos... adivinhe? Agora você
+tem quatro quadrantes $2 \times 2$, e cada um deles tem exatamente um buraco. O
+problema se reduziu a resolver quatro tabuleiros do caso anterior.2. A Torre de
+HanóiEste é ótimo porque você pode levar o brinquedo físico (ou usar um
+simulador online) e deixar os alunos tentarem resolver.O Desafio: Você tem três
+pinos e $n$ discos de tamanhos diferentes empilhados no primeiro pino, do maior
+(embaixo) para o menor (em cima). O objetivo é mover toda a pilha para o
+terceiro pino, movendo um disco por vez e nunca colocando um disco maior sobre
+um menor. Prove que sempre é possível resolver o jogo para qualquer número $n$
+de discos.O Raciocínio Indutivo (Construtivo):Caso Base ($n=1$): Se há apenas 1
+disco, basta movê-lo para o pino alvo.Passo Indutivo: Se eu quiser mover o disco
+gigante da base (o disco $n$), eu preciso que ele esteja livre e que o pino alvo
+esteja vazio. Para que isso aconteça, todos os $n-1$ discos menores precisam
+estar magicamente empilhados no pino auxiliar. Ou seja: para resolver o problema
+para $n$ discos, eu sou obrigado a saber resolver o problema para $n-1$ discos.
+A indução não é apenas uma prova aqui, é o próprio manual de instruções do
+jogo.3. Colorindo o Plano (Mapa com Retas)Um exercício que mistura geometria
+simples com teoria dos grafos básica.O Desafio: Desenhe quantas linhas retas
+você quiser em uma folha de papel em branco, cruzando o papel de ponta a ponta.
+Isso dividirá o papel em várias regiões (polígonos e áreas abertas). Prove que
+você consegue "pintar" esse mapa usando apenas duas cores, de modo que nenhuma
+região vizinha (que compartilhe uma fronteira/segmento de reta) tenha a mesma
+cor. (Regiões que se tocam apenas por um ponto/vértice podem ter a mesma cor).O
+Raciocínio Indutivo:Caso Base ($n=1$): Se você traçar 1 reta, o papel é dividido
+em duas metades. Pinte uma de preto e a outra de branco. Funciona.Passo
+Indutivo: Assuma que você tem um papel já riscado e pintado corretamente com
+duas cores. Agora, desenhe uma nova reta cortando o papel. Essa reta bagunçou a
+pintura, criando vizinhos com a mesma cor ao longo do corte. Como consertar?
+Simples: escolha apenas um dos lados dessa nova reta e inverta todas as cores
+daquele lado (o que era branco vira preto, o que era preto vira branco). As
+fronteiras antigas continuam válidas (pois inverteu-se tudo junto), e a nova
+fronteira (a reta que você acabou de traçar) agora tem cores opostas em cada
+lado.4. Bônus para Discussão: O Paradoxo dos Cavalos da Mesma CorDepois que eles
+entenderem o conceito, apresente esta "prova falsa" de que todos os cavalos do
+mundo têm a mesma cor. É o melhor teste para ver se eles entenderam a
+importância do encaixe lógico na indução.A "Prova": * Base: Em um conjunto com 1
+cavalo, todos os cavalos têm a mesma cor. Verdadeiro.Passo Indutivo: Suponha que
+em qualquer grupo de $n$ cavalos, todos tenham a mesma cor. Pegue um grupo de
+$n+1$ cavalos. Retire o primeiro cavalo. Sobram $n$ cavalos (que pela nossa
+suposição, têm a mesma cor). Agora devolva o primeiro e tire o último. Sobram
+$n$ cavalos (que também têm a mesma cor). Como os grupos se sobrepõem no meio,
+todos os $n+1$ cavalos devem ter a mesma cor. Logo, todos os cavalos do mundo
+têm a mesma cor.Onde está o erro? Peça para eles acharem a falha. O erro está na
+passagem de $n=1$ para $n=2$. Se você tem 2 cavalos e tira um, sobra 1. Se tira
+o outro, sobra 1. O "meio" que conecta os dois conjuntos é vazio! O dominó
+número 1 não consegue derrubar o dominó número 2, então a cadeia inteira
+quebra.Essas abordagens costumam gerar muitos "estalos" na cabeça dos alunos,
+pois o pensamento algorítmico e construtivo fica muito evidente.Você costuma
+introduzir a notação formal ($P(k) \implies P(k+1)$
+
+
