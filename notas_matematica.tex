@@ -300,9 +300,154 @@ dê o valor dessa progressão. Proponho aqui que demos um passo atrás e evitemo
 alguns conceitos que não discutimos ainda e, mais ainda, que evitemos fórmulas
 prontas. 
 
-\subsection{Uma primeira prova}
-Um primeiro passo para começar a desenvolver as ideias para resolver a questão é
-talvez tentar visualizar de uma forma mais clara essa soma. Escrever exemplos
+\subsection{Um argumento algébrico}
+
+A história (talvez apócrifa) conta que Carl Friedrich Gauss, ainda quando era
+uma criança, deduziu a soma dos primeiros $n$ inteiros positivos ao ter sido
+solicitado a somar os números de 1 a 100.
+
+A ideia de Gauss surge naturalmente quando visualizamos a soma em que estamos
+interessados de duas formas diferentes. Seja $S_n = 1 + 2 + \dots + n$. Podemos
+escrever $S_n$ das seguintes formas:
+\begin{alignat*}{6}
+    S_n &= 1 &&+\ \ \ \ \textcolor{red}{2} &&+\ \ \ \ \textcolor{green!60!black}{3} &&+ \dots &&+ \textcolor{blue}{(n-1)} &&+ \textcolor{orange!80!black}{n}, \\
+    S_n &= n &&+ \textcolor{red}{(n-1)} &&+ \textcolor{green!60!black}{(n-2)}
+    &&+ \dots &&+ \ \ \ \ \textcolor{blue}{2}&&+ \textcolor{orange!80!black}{1}.
+\end{alignat*}
+Somando as duas igualdades acima, ``coluna por coluna'', notamos que cada par
+soma exatamente $(n+1)$. Assim, como a soma $S_n$ tem $n$ termos, obtemos
+$$
+2S_n = (n+1) + (n+1) + \dots + (n+1) = n(n+1),
+$$
+o que conclui a nossa prova, uma vez que implica
+$$
+S_n = \frac{n(n+1)}{2}.
+$$
+Acabamos assim de finalizar nossa primeira demonstração, e temos nosso primeiro
+resultado abaixo. Uma afirmação verdadeira é chamada de \emph{Teorema}.
+\begin{thm}
+\label{thm:soma_n}
+Para todo inteiro $n \ge 1$, temos que
+$$
+1 + 2 + 3 + \dots + n = \frac{n(n+1)}{2}.
+$$
+\end{thm}
+Para cada resultado matemático podem existir diversas provas diferentes, e cada
+uma delas lança luz sobre uma técnica diferente, ou sobre alguma ideia ou
+estratégia que talvez possa ser aplicada em outros problemas.
+
+
+\subsection{Um argumento combinatório}
+Na Combinatória, é comum provar igualdades algébricas mostrando que ambos os
+lados da igualdade representam a quantidade de elementos em um mesmo conjunto,
+mas vistos de formas diferentes.
+
+Dado um conjunto $A$ com $n$ elementos, denotamos por $\binom{n}{2}$ a
+quantidade de formas de escolhermos dois elementos distintos de $A$ e dizemos
+\emph{$n$ escolhe $2$} para nos referir ao valor de $\binom{n}{2}$.
+
+Seja $C = \{1,2,\dots,n+1\}$ um conjunto com $n+1$ elementos, e seja $S$ o
+conjunto de todos os pares de elementos de $C$. Por definição, sabemos que
+\begin{equation}
+\label{eq:sn}
+|S| = \binom{n+1}{2}.
+\end{equation}
+
+Vamos primeiro calcular o valor de $\binom{n+1}{2}$. De quantos modos podemos
+formar pares de um conjunto de $n+1$ elementos? Bem, podemos primeiramente
+escolher um elemento $a$ de um total de $n+1$ elementos, e o segundo elemento
+$b$ pode ser escolhido de um total de $n$ elementos, uma vez que $a$ já foi
+escolhido. Essa análise nos dá um total de $n(n+1)$ pares. Porém, poderíamos
+ter escolhido primeiro $b$ e depois $a$ na contagem que fizemos, de modo que
+contamos cada possível par, como o par $\{a,b\}$, duas vezes. Assim, o total de
+pares possíveis é na verdade $\frac{(n+1)n}{2}$, ou seja,
+$$
+\binom{n+1}{2} = \frac{(n+1)n}{2}.
+$$
+
+Agora vamos contar os elementos de $S$ de uma outra forma. Em todo elemento
+$\{i,j\}$ de $S$ (cada elemento de $S$ é um par de elementos de $C$, não se
+esqueça), existe um elemento que é maior que o outro. Assim, podemos contar os
+elementos de $S$ da seguinte forma: primeiro escolhemos o maior elemento do
+par, digamos $i$, que pode ser qualquer um dos $n+1$ elementos de $C$, o que
+nos dá $n+1$ escolhas para o maior elemento do par. Uma vez escolhido $i$,
+precisamos ver de quantas formas podemos escolher o menor elemento do par,
+digamos $j$. Mas a quantidade de escolhas para $j$ depende de qual foi o valor
+de $i$ que escolhemos. Mas para qualquer $i$ com $1 \leq i\leq n+1$ que foi
+escolhido, temos exatamente $i-1$ escolhas para $j$. Portanto, o total de pares
+é dado por
+$$
+|S| = \sum_{i=1}^{n+1} (i-1) = 0 + 1 + 2 + \dots + n.
+$$
+Juntando essa igualdade com~\eqref{eq:sn} e com o valor de $\binom{n+1}{2}$
+que calculamos acima, obtemos uma nova prova do Teorema~\ref{thm:soma_n}, agora
+com uma informação a mais:
+$$
+1 + 2 + 3 + \dots + n = \binom{n+1}{2} = \frac{n(n+1)}{2}.
+$$
+
+
+\subsection{Um argumento geométrico}
+
+Muitas vezes, uma figura bem escolhida pode tornar um resultado praticamente
+evidente. Vamos representar cada número $k$ da soma $S_n = 1 + 2 + \dots + n$
+por uma coluna formada por $k$ quadradinhos de lado $1$. Colocando essas colunas
+lado a lado, da menor para a maior, obtemos uma ``escada'' com $n$ degraus, cuja
+área total é exatamente $S_n$.
+
+Agora, tomamos uma segunda cópia dessa escada, giramos essa cópia de meia volta
+($180^\circ$) e a encaixamos sobre a primeira, como na
+Figura~\ref{fig:escada_retangulo}. A primeira coluna da escada original, que tem
+$1$ quadradinho, recebe por cima a coluna de $n$ quadradinhos da cópia girada; a
+segunda coluna, com $2$ quadradinhos, recebe uma coluna com $n-1$ quadradinhos;
+e assim por diante, até a última coluna, com $n$ quadradinhos, que recebe uma
+coluna com $1$ quadradinho. Em cada uma das $n$ colunas temos, portanto,
+exatamente $k + (n+1-k) = n+1$ quadradinhos.
+
+\begin{figure}[ht]
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \def\n{6}
+    \foreach \k in {1,...,\n} {
+        % Coluna k da escada original (azul), com k quadradinhos
+        \foreach \j in {1,...,\k} {
+            \draw[thick, fill=blue!35] ({\k-1}, {\j-1}) rectangle (\k, \j);
+        }
+        % Coluna k da cópia girada (laranja), com n+1-k quadradinhos
+        \foreach \j in {\k,...,\n} {
+            \draw[thick, fill=orange!45] ({\k-1}, \j) rectangle (\k, {\j+1});
+        }
+    }
+    % Contorno do retângulo
+    \draw[ultra thick] (0,0) rectangle (\n, {\n+1});
+    % Medidas
+    \draw[<->, thick] (0,-0.5) -- (\n,-0.5) node[midway, below] {$n$};
+    \draw[<->, thick] ({\n+0.5},0) -- ({\n+0.5},{\n+1}) node[midway, right] {$n+1$};
+\end{tikzpicture}
+\end{center}
+\caption{Duas cópias da escada $1 + 2 + \dots + n$ (aqui com $n = 6$) formam
+um retângulo $n \times (n+1)$.}
+\label{fig:escada_retangulo}
+\end{figure}
+
+As duas escadas se encaixam perfeitamente, sem sobreposições e sem deixar
+buracos, formando um retângulo de base $n$ e altura $n+1$. Calculando a área
+desse retângulo de duas formas, obtemos
+$$
+2S_n = n(n+1),
+$$
+e portanto
+$$
+S_n = \frac{n(n+1)}{2} = \binom{n+1}{2}.
+$$
+Note que essa prova é a versão geométrica da prova algébrica de Gauss: girar a
+escada corresponde a escrever a soma de trás para frente, e cada coluna do
+retângulo corresponde a um dos pares que somam $n+1$.
+
+
+\subsection{Um argumento por associação}
+Outra forma de desenvolver as ideias para resolver a questão é tentar
+visualizar de uma forma mais clara essa soma. Escrever exemplos
 para valores pequenos de $n$ pode nos ajudar a entender melhor o problema,
 desenhar algumas figuras também pode ajudar a entender melhor o que está por    
 trás da questão. Comecemos desenhando os números que estamos somando como
@@ -385,91 +530,18 @@ ${n+1}$, estamos associando cada uma das bolinhas nas $n$ primeiras linhas a um
 único par de bolinhas na linha $n+1$. Assim, conseguimos perceber que a
 quantidade de bolinhas nas $n$ primeiras linhas, que é exatamente $1 + 2 + \dots
 + n$, é exatamente igual à quantidade de pares de bolinhas que temos na linha
-$n+1$, que contém $n+1$ bolinhas. Mas quanto é essa quantidade de pares?
-Dado um conjunto $A$ com $n$ elementos, denotamos por $\binom{n}{2}$ a
-quantidade de formas de escolhermos dois elementos distintos de $A$ e dizemos
-\emph{$n$ escolhe $2$} para nos referir ao valor de $\binom{n}{2}$.
-
-Note agora que a quantidade de pares de bolinhas que queremos obter é exatamente
-$\binom{n+1}{2}$. Mas de quantos modos podemos formar pares de um conjunto de
-$n+1$ elementos? Bem, podemos primeiramente escolher um elemento $a$ de um total
-de $n+1$ elementos, e o segundo elemento $b$ pode ser escolhido de um total de
-$n$ elementos, uma vez que $a$ já foi escolhido. Essa análise nos dá um total de
-$n(n+1)$ pares. Porém, poderíamos ter escolhido primeiro $b$ e depois $a$ na
-contagem que fizemos, de modo que contamos cada possível par, como o par
-$\{a,b\}$, duas vezes. Assim, o total de pares possíveis é na verdade
-$\frac{(n+1)n}{2}$, de modo que acabamos de finalizar nossa primeira
-demonstração, que $\binom{n+1}{2} = \frac{(n+1)n}{2}$, e temos nosso primeiro
-resultado abaixo. Uma afirmação verdadeira é chamada de \emph{Teorema}.
-\begin{thm}
-Para todo inteiro $n \ge 1$, temos que
+$n+1$, que contém $n+1$ bolinhas. Mas essa quantidade de pares é exatamente
+$\binom{n+1}{2}$, que, como vimos no argumento combinatório, é igual a
+$\frac{(n+1)n}{2}$. Obtemos assim mais uma prova do Teorema~\ref{thm:soma_n}:
 $$
-1 + 2 + 3 + \dots + n = \frac{n(n+1)}{2} = \binom{n+1}{2}.
+1 + 2 + 3 + \dots + n = \binom{n+1}{2} = \frac{n(n+1)}{2}.
 $$
-\end{thm}
-A prova acima é uma prova elegante, que envolve uma observação esperta, mas não
-é a mais simples que podemos obter. Para cada resultado matemático podem existir
-diversas provas diferentes, e cada uma delas lança luz sobre uma técnica
-diferente, ou sobre alguma ideia ou estratégia que talvez possa ser aplicada em
-outros problemas.
+A prova acima é uma prova elegante, que envolve uma observação esperta, e que
+revela uma conexão inesperada entre a soma $1 + 2 + \dots + n$ e a contagem de
+pares de objetos, a mesma que já tínhamos encontrado no argumento combinatório.
 
 
-\subsection{Uma prova algébrica}
-
-A história (talvez apócrifa) conta que Carl Friedrich Gauss, ainda quando era
-uma criança, deduziu a soma dos primeiros $n$ inteiros positivos ao ter sido
-solicitado a somar os números de 1 a 100.
-
-A ideia de Gauss surge naturalmente quando visualizamos a soma em que estamos
-interessados de duas formas diferentes. Seja $S_n = 1 + 2 + \dots + n$. Podemos
-escrever $S_n$ das seguintes formas:
-\begin{alignat*}{6}
-    S_n &= 1 &&+\ \ \ \ \textcolor{red}{2} &&+\ \ \ \ \textcolor{green!60!black}{3} &&+ \dots &&+ \textcolor{blue}{(n-1)} &&+ \textcolor{orange!80!black}{n}, \\
-    S_n &= n &&+ \textcolor{red}{(n-1)} &&+ \textcolor{green!60!black}{(n-2)}
-    &&+ \dots &&+ \ \ \ \ \textcolor{blue}{2}&&+ \textcolor{orange!80!black}{1}.
-\end{alignat*}
-Somando as duas igualdades acima, ``coluna por coluna'', notamos que cada par
-soma exatamente $(n+1)$. Assim, como a soma $S_n$ tem $n$ termos, obtemos 
-$$
-2S_n = (n+1) + (n+1) + \dots + (n+1) = n(n+1),
-$$
-o que conclui a nossa prova, uma vez que implica
-$$
-S_n = \frac{n(n+1)}{2} = \binom{n+1}{2}.
-$$
-
-
-\subsection*{Uma prova combinatória}
-Na Combinatória, é comum provar igualdades algébricas mostrando que ambos os
-lados da igualdade representam a quantidade de elementos em um mesmo conjunto,
-mas vistos de formas diferentes.
-
-Seja $C = \{1,2,\dots,n+1\}$ um conjunto com $n+1$ elementos. O conjunto cujos elementos vamos contar de duas maneiras diferentes é o conjunto $S$ de todos os pares de elementos de $C$. Vamos contar os elementos de $S$ de duas formas diferentes. Por definição, sabemos que
-\begin{equation}
-\label{eq:sn}
-|S| = \binom{n+1}{2}.
-\end{equation}
-Por outro lado, em todo elemento $\{i,j\}$ de $S$ (cada elemento de $S$ é um
-par de elementos de $C$, não se esqueça), existe um elemento que é maior que o
-outro. Assim, podemos contar os elementos de $S$ da seguinte forma: primeiro
-escolhemos o maior elemento do par, digamos $i$, que pode ser qualquer um dos
-$n+1$ elementos de $C$, o que nos dá $n+1$ escolhas para o maior elemento do
-par. Uma vez escolhido $i$, precisamos ver de quantas formas podemos escolher o
-menor elemento do par, digamos $j$. Mas a quantidade de escolhas para $j$
-depende de qual foi o valor de $i$ que escolhemos. Mas para qualquer $i$ com $1
-\leq i\leq n+1$ que foi escolhido, temos exatamente $i-1$ escolhas para $j$.
-Portanto, o total de pares é dado por
-$$ 
-|S| = \sum_{i=1}^{n+1} (i-1) = 0 + 1 + 2 + \dots + n.
-$$
-Mas note que juntamente com~\eqref{eq:sn}, a igualdade acima nos dá
-$$ 
-1 + 2 + \dots + n = \binom{n+1}{2},
-$$
-o que conclui nossa prova.
-
-
-\subsection{Uma prova diferente}
+\subsection{Um argumento indutivo}
 
 Vamos partir agora para uma última prova, que inclui conceitos mais avançados,
 mas que já podemos abordar agora de uma forma natural. Lembre que $S_n = 1 +
